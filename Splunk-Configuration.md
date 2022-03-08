@@ -15,3 +15,5 @@ EVENT_BREAKER_ENABLE = true
 EVENT_BREAKER = ([\n]+)
 TRUNCATE = 0
 ```
+
+Here is the specification for the configuration files [limits.conf](https://docs.splunk.com/Documentation/Splunk/8.2.5/Admin/Limitsconf) and [props.conf](https://docs.splunk.com/Documentation/Splunk/8.2.5/Admin/Propsconf)
