@@ -1,4 +1,10 @@
-Splunk's default configuration can cause data loss or indexing issues when using `saf convert:hdf2splunk`. Please enact the following changes to your Splunk server's configuration files (typically in `/opt/splunk/etc/system/local/`) before using the command. 
+Splunk's default configuration can cause data loss or indexing issues when using `saf convert:hdf2splunk`. 
+
+In order to use `hdf2splunk`, you have to update your Splunk service in a few places.
+1. Update your Spunk Server to support the larger data requirements of HDF files
+2. Setup SSL so `hdf2splunk` can security transmit your data
+
+## 1. Splunk Server Servies
 
 ### limits.conf [docs](https://docs.splunk.com/Documentation/Splunk/8.2.5/Admin/Limitsconf)
 ```ini
@@ -15,3 +21,7 @@ EVENT_BREAKER_ENABLE = true
 EVENT_BREAKER = ([\n]+)
 TRUNCATE = 0
 ```
+
+## 2. Splunk Server `ssl` Setup
+
+Coming Soon
