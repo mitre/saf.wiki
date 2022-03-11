@@ -24,4 +24,56 @@ TRUNCATE = 0
 
 ## 2. Splunk Server `ssl` Setup
 
-Coming Soon
+
+Replace your.actual.fqdn.here.com with FQDN for the Splunk Host
+
+```sh
+export YOUR_FQDN_HERE=your.actual.fqdn.here.com
+sudo yum update ca-certificates -y
+sudo yum install https://cdn.amazonlinux.com/patch/ca-certificates-update-2021-09-30/ca-certificates-2021.2.50-72.amzn2.0.1.noarch.rpm -y
+sudo wget -r --no-parent -A 'epel-release-*.rpm' https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/
+sudo rpm -Uvh dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-*.rpm
+sudo yum-config-manager --enable epel*
+sudo amazon-linux-extras install epel -y
+sudo yum install -y certbot 
+sudo yum update -y
+sudo cd /etc/pki/tls/certs
+sudo ./make-dummy-cert localhost.crt
+sudo certbot -d $YOUR_FQDN_HERE --standalone  certonly
+sudo mkdir /opt/splunk/etc/auth/$YOUR_FQDN_HERE
+sudo cd /etc/letsencrypt/live/$YOUR_FQDN_HERE/
+sudo cp fullchain.pem privkey.pem /opt/splunk/etc/auth/$YOUR_FQDN_HERE/
+sudo cat /etc/letsencrypt/live/$YOUR_FQDN_HERE/cert.pem /etc/letsencrypt/live/$YOUR_FQDN_HERE/privkey.pem /etc/letsencrypt/live/$YOUR_FQDN_HERE/fullchain.pem > /opt/splunk/etc/auth/$YOUR_FQDN_HERE/myCombinedServerCertificate.pem
+sudo chown -R splunk:splunk /opt/splunk/etc/auth/$YOUR_FQDN_HERE
+```
+
+Add/Change - ```/opt/splunk/etc/system/local/web.conf``` [GUI on port 8000]
+```ini
+[settings]
+enableSplunkWebSSL = 1
+privKeyPath = /opt/splunk/etc/auth/$YOUR_FQDN_HERE/privkey.pem
+caCertPath = /opt/splunk/etc/auth/$YOUR_FQDN_HERE/fullchain.pem
+```
+
+Add/Change - ```/opt/splunk/etc/system/local/server.conf ``` [Add for SSL for the Management on port 8089]
+```ini
+[general]
+serverName = $YOUR_FQDN_HERE
+
+[httpServer]
+crossOriginSharingPolicy = *
+crossOriginSharingHeaders = *
+disabled = 0
+
+[sslConfig]
+sslVersions = tls1.2
+sslVersionsForClient = tls1.2
+cipherSuite = HIGH:!aNULL:!MD5:!3DES:!CAMELLIA:!AES128
+useClientSSLCompression = false
+allowSslCompression = false
+serverCert = /opt/splunk/etc/auth/$YOUR_FQDN_HERE/myCombinedServerCertificate.pem
+sslRootCAPath = /opt/splunk/etc/auth/$YOUR_FQDN_HERE/fullchain.pem
+sendStrictTransportSecurityHeader = true
+```
+
+Restart Splunk
