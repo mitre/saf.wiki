@@ -25,7 +25,7 @@ TRUNCATE = 0
 ## 2. Splunk Server `ssl` Setup
 
 These setup instructions have been tested on AWS AMI provided by Splunk running Amazon Linux 2.
-Note: changes to ```web.conf``` are optional and not required for ```hdf2splunk``` to be able to transmit data securely. Purpose modifications of ```web.conf``` is to enable viewing of the Splunk GUI securely on the default port ```8000```. Configuration update to the ```server.conf``` serves the certificate on the Management Port ```8089``` and required for ```hdf2splunk``` to transmit your data securely. 
+Note: changes to ```web.conf``` are optional and are not required for ```hdf2splunk``` to be able to transmit data securely. The purpose of the modifications to the ```web.conf``` is to enable viewing of the Splunk GUI securely on the default port ```8000```. Configuration update to the ```server.conf``` serves the certificate on the Management Port ```8089``` and required for ```hdf2splunk``` to transmit your data securely. 
 
 Replace $YOUR_FQDN_HERE with FQDN for the Splunk Host
 
