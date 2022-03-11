@@ -2,7 +2,7 @@ Splunk's default configuration can cause data loss or indexing issues when using
 
 In order to use `hdf2splunk`, you have to update your Splunk service in a few places.
 1. Update your Spunk Server to support the larger data requirements of HDF files
-2. Setup SSL so `hdf2splunk` can security transmit your data
+2. Setup SSL so `hdf2splunk` can securely transmit your data
 
 ## 1. Splunk Server Servies
 
@@ -24,12 +24,12 @@ TRUNCATE = 0
 
 ## 2. Splunk Server `ssl` Setup
 
-These setup instructions have been tested on AWS AMI provided by Splunk running Amazon Linux 2
+These setup instructions have been tested on AWS AMI provided by Splunk running Amazon Linux 2.
+Note: changes to ```web.conf``` are optional and not required for ```hdf2splunk``` to be able to transmit data securely. Purpose modifications of ```web.conf``` is to enable viewing of the Splunk GUI securely on the default port ```:8000```. Configuration update to the ```server.conf``` serves the certificate on the Management Port ```8089``` and required for ```hdf2splunk``` to transmit your data securely. 
 
-Replace your.actual.fqdn.here.com with FQDN for the Splunk Host
+Replace $YOUR_FQDN_HERE with FQDN for the Splunk Host
 
 ```sh
-export YOUR_FQDN_HERE=your.actual.fqdn.here.com
 sudo yum update ca-certificates -y
 sudo yum install https://cdn.amazonlinux.com/patch/ca-certificates-update-2021-09-30/ca-certificates-2021.2.50-72.amzn2.0.1.noarch.rpm -y
 sudo wget -r --no-parent -A 'epel-release-*.rpm' https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/
@@ -48,7 +48,7 @@ sudo cat /etc/letsencrypt/live/$YOUR_FQDN_HERE/cert.pem /etc/letsencrypt/live/$Y
 sudo chown -R splunk:splunk /opt/splunk/etc/auth/$YOUR_FQDN_HERE
 ```
 
-Add/Change - ```/opt/splunk/etc/system/local/web.conf``` [GUI on port 8000]
+### web.conf [docs](https://docs.splunk.com/Documentation/Splunk/8.2.5/Admin/webconf)
 ```ini
 [settings]
 enableSplunkWebSSL = 1
@@ -56,7 +56,7 @@ privKeyPath = /opt/splunk/etc/auth/$YOUR_FQDN_HERE/privkey.pem
 caCertPath = /opt/splunk/etc/auth/$YOUR_FQDN_HERE/fullchain.pem
 ```
 
-Add/Change - ```/opt/splunk/etc/system/local/server.conf ``` [Add for SSL for the Management on port 8089]
+### server.conf [docs](https://docs.splunk.com/Documentation/Splunk/8.2.5/Admin/serverconf)
 ```ini
 [general]
 serverName = $YOUR_FQDN_HERE
