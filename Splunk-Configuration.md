@@ -24,7 +24,7 @@ TRUNCATE = 0
 
 ## 2. Splunk Server `ssl` Setup
 
-These setup instructions have been tested on AWS AMI provided by Splunk and running Amazon Linux 2
+These setup instructions have been tested on AWS AMI provided by Splunk running Amazon Linux 2
 
 Replace your.actual.fqdn.here.com with FQDN for the Splunk Host
 
