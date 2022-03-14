@@ -22,6 +22,11 @@ EVENT_BREAKER = ([\n]+)
 TRUNCATE = 0
 ```
 
+#### Note: 
+If you have loaded HDF into Splunk without configuring EVENT_BREAKER, it will be unreadable from Heimdall.
+
+To remove it, execute the query `index="<YOUR INDEX> meta.subtype="header" | delete`. Note that this is a destructive action, and will remove anything that is returned by this query.
+
 ## 2. Splunk Server `ssl` Setup
 
 These setup instructions have been tested on AWS AMI provided by Splunk running Amazon Linux 2.
