@@ -1,4 +1,4 @@
-Splunk's default configuration can cause data loss or indexing issues when using `saf convert:hdf2splunk`. 
+Splunk's default configuration can cause data loss or indexing issues when using `saf convert hdf2splunk`. 
 
 In order to use `hdf2splunk`, you have to update your Splunk service in a few places.
 1. Update your Spunk Server to support the larger data requirements of HDF files
