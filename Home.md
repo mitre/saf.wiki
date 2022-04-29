@@ -1,1 +1,1 @@
-Welcome to the saf wiki!
+Welcome to the SAF CLI wiki! See the list to the right for more information.
