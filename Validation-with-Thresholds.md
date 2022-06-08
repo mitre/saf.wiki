@@ -16,6 +16,17 @@ And then to validate the compliance of a file:
 
 ### Templates
 
+Minimum 80% compliance, minimum of 10 passed controls, maximum of 2 failed controls
+```
+compliance:
+  min: 80
+passed:
+  total:
+    min: 18
+failed:
+  total:
+    max: 2
+```
 
 Minimum 95% compliance, no critical or high failed controls, no errors, and no skipped controls:
 
