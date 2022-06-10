@@ -16,7 +16,8 @@ And then to validate the compliance of a file:
 
 ### Templates
 
-(Total Minimums/Maximums are available as of version 1.1.10)
+Note: Total Minimums/Maximums are available as of version 1.1.10.
+
 Minimum 80% compliance, minimum of 10 passed controls, maximum of 2 failed controls
 ```
 compliance:
