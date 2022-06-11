@@ -19,7 +19,7 @@ And then to validate the compliance of a file:
 Note: Total Minimums/Maximums are available as of version 1.1.10.
 
 Minimum 80% compliance, minimum of 10 passed controls, maximum of 2 failed controls
-```
+```yaml
 compliance:
   min: 80
 passed:
@@ -32,7 +32,7 @@ failed:
 
 Minimum 95% compliance, no critical or high failed controls, no errors, and no skipped controls:
 
-```
+```yaml
 compliance:
   min: 95
 failed:
@@ -50,7 +50,7 @@ error:
 
 Compliance and controls should have exact counts:
 
-```
+```yaml
 compliance:
   min: 83
   max: 83
