@@ -14,7 +14,9 @@ npm run pack-hdf-converters --branch=<branch-name> --heimdall=<path-to-heimdall>
 ```
 where \<branch-name\> is the desired branch of heimdall2 you wish to use and \<path-to-heimdall\> is the path to your local `heimdall2` repository.
 
-**Note:** If the path is not provided, the command will look for the `heimdall2` repository in the same directory as the `saf` repository by default. 
+**Notes:** 
+1. If the branch name is not given (--branch=\<branch-name\>), the `main` branch is used.
+2. If the path for heimdall (--heimdall=\<path-to-heimdall\>) is not provided, the command will look for the `heimdall2` repository in the same directory as the `saf` repository by default. 
 
 # Running and testing on the SAF CLI
 After the execution of the `pack-hdf-converters` script, there are two ways you can run/test your commands and converters. This can be achieved utilizing through either `yarn dev` or `npm run dev` commands. For example:
