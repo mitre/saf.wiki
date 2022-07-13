@@ -37,8 +37,8 @@ Repositories
 ```
 
 ## Testing with the SAF CLI
-To run/test your commands and converters use `npm run dev <saf-cli-command>`. For example:
+To run/test your commands and converters use `npm run dev -- <saf-cli-command>`. For example:
 
 ```bash
-npm run dev convert burpsuite2hdf -i dummy/file.xml -o dummy/output.json
+npm run dev -- convert burpsuite2hdf -i dummy/file.xml -o dummy/output.json
 ```
