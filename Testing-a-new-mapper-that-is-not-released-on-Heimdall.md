@@ -6,7 +6,7 @@ To test an unreleased mapper from Heimdall2, first clone local copies of both th
 where <tag> is the name of the branch and <repo> is the link to the repository (either SSH or HTTPS). 
 
 # Installing local hdf-converters on the SAF CLI
-To configure your local `saf` repository to use the local version of hdf-converters you cloned, first cd into the `mitre/saf` repository. Then run an `npm install` and the `pack-hdf-converters` script like so:
+To configure your local `saf` repository to use the local version of `heimdall2` you cloned, first cd into the `mitre/saf` repository. Then run an `npm install` and the `pack-hdf-converters` script like so:
 
 ```bash
 npm install
