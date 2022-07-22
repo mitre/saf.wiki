@@ -720,21 +720,19 @@ npm install --global yarn
 
 9. Commit your final changes and mark your pull request as 'ready for review'. You should request for a code review from members of the SAF team and edit your code as necessary. Once approved, your mapper will be merged into the main development branch and [scheduled for release](https://github.com/mitre/heimdall2/wiki/How-to-create-a-Heimdall2-release) as an officially supported conversion format for the HDF Converters.
 
-10. Intergrate your mapper with the [SAF CLI](https://github.com/mitre/saf).
+10. Create a development branch against the [SAF CLI repository](https://github.com/mitre/saf) and create a draft pull request for your new branch.
 
-  - 10a. Create a development branch against the SAF CLI repository and create a draft pull request for your new branch.
+11. Set up for SAF CLI mapper integration.
+  
+  - 11a. In the <i>package.json</i> file, update the versions of <i>@mitre/hdf-converters</i> and <i>@mitre/heimdall-lite</i> to the [latest release of Heimdall2](https://github.com/mitre/heimdall2/releases).
 
-  - 10b. In the <i>package.json</i> file, update the versions of <i>@mitre/hdf-converters</i> and <i>@mitre/heimdall-lite</i> to the [latest release of Heimdall2](https://github.com/mitre/heimdall2/releases).
-
-  - 10c. In the <i>src/commands/convert</i> directory, create a blank TypeScript file. It should be named:
+  - 11b. In the <i>src/commands/convert</i> directory, create a blank TypeScript file. It should be named:
 
     ```
     {YOUR-EXPORT-NAME-HERE}2hdf.ts
     ```
 
-  - 10d. Insert the <b>[skeleton](#skeleton)</b> for integrating a HDF mapper with the SAF CLI. Replace names (<i>skeleton</i> by default) as necessary.
-
-  - 10e. In the <i>test/sample_data</i> directory, create a directory named <i>{YOUR-EXPORT-NAME-HERE}</i>. Underneath it, create a directory named <i>sample_input_report</i>. The file structure should now look like this:
+  - 11c. In the <i>test/sample_data</i> directory, create a directory named <i>{YOUR-EXPORT-NAME-HERE}</i>. Underneath it, create a directory named <i>sample_input_report</i>. The file structure should now look like this:
 
     ```
     +-- sample_data
@@ -742,7 +740,7 @@ npm install --global yarn
     |   |   +-- sample_input_report
     ```
 
-  - 10f. Place your sample export under the <i>sample_input_report</i> directory. Your sample export should be genericized to avoid any leaking of sensitive information. Under the <i>{YOUR-EXPORT-NAME-HERE}</i> directory, place your output HDF files generated during the testing phase of step 7c. The file structure should now look like this:
+  - 11d. Place your sample export under the <i>sample_input_report</i> directory. Your sample export should be genericized to avoid any leaking of sensitive information. Under the <i>{YOUR-EXPORT-NAME-HERE}</i> directory, place your output HDF files generated during the testing phase of step 7c. The file structure should now look like this:
 
     ```
     +-- sample_data
@@ -753,34 +751,60 @@ npm install --global yarn
     |   |   +-- {YOUR-EXPORT-NAME-HERE}-hdf-withraw.json
     ```
 
-  - 10g. In the <i>test/commands/convert</i> directory, create a blank TypeScript file. It should be named:
+  - 11e. In the <i>test/commands/convert</i> directory, create a blank TypeScript file. It should be named:
 
     ```
     {YOUR-EXPORT-NAME-HERE}2hdf.test.ts
     ```
 
-  - 10h. Insert the <b>[skeleton](#skeleton)</b> for a convert command test for the SAF CLI. Replace names (<i>skeleton</i> by default) as necessary.
+12. Integrate your mapper with the SAF CLI.
 
-  - 10i. Edit the README file to reflect your newly added conversion command under the <i>To HDF</i> section. It should be formatted as follows:
+  - 12a. Insert the <b>[skeleton](#skeleton)</b> for integrating a HDF mapper with the SAF CLI. Replace names (<i>skeleton</i> by default) as necessary.
 
+  - 12b. Insert the <b>[skeleton](#skeleton)</b> for a convert command test for the SAF CLI. Replace names (<i>skeleton</i> by default) as necessary.
+
+  - 12c. Navigate to the <i>index.ts</i> file under the <i>src/commands/convert</i> directory. Import your mapper using the existing import block as follows:
+  
     ```
-    ##### {YOUR-EXPORT-NAME-HERE} to HDF
+    import {
+      ASFFResults,
+      ...
+      {YOUR-MAPPER-CLASS-HERE}
+      } from '@mitre/hdf-converters'
+    ```
+  
+  - 12d. Under the switch block in the <i>getFlagsForInputFile</i> function, add your mapper class as it is defined in step 5d for fingerprinting for the generic convert command. If the convert command for your mapper has any additional flags beyond the standard <i>--input</i> and <i>--output</i> flags, return the entire flag block in the switch case. This is demonstrated as follows:
+  
+    ```
+    switch (Convert.detectedType) {
+      ...
+      case {YOUR-EXPORT-SERVICE-NAME-HERE}:
+        return {YOUR-CLI-CONVERT-CLASS}.flags  //Only add if special flags exist
+      ...
+        return {}
+      }
+    ```
 
-    \```
-    convert {YOUR-EXPORT-NAME-HERE}2hdf       Translate a {YOUR-EXPORT-NAME-HERE} results {EXPORT-TYPE} into
+13. Edit the README file to reflect your newly added conversion command under the <i>To HDF</i> section. It should be formatted as follows:
+
+```
+##### {YOUR-EXPORT-NAME-HERE} to HDF
+
+\```
+convert {YOUR-EXPORT-NAME-HERE}2hdf       Translate a {YOUR-EXPORT-NAME-HERE} results {EXPORT-TYPE} into
                                               a Heimdall Data Format JSON file
 
-    OPTIONS
-      -i, --input=input          Input {EXPORT-TYPE} File
-      -o, --output=output        Output HDF JSON File
-      -w, --with-raw             Include raw input file in HDF JSON file
+OPTIONS
+  -i, --input=input          Input {EXPORT-TYPE} File
+  -o, --output=output        Output HDF JSON File
+  -w, --with-raw             Include raw input file in HDF JSON file
 
-    EXAMPLES
-      saf convert {YOUR-EXPORT-NAME-HERE}2hdf -i {INPUT-NAME} -o output-hdf-name.json
-    \```
-    ```
+EXAMPLES
+  saf convert {YOUR-EXPORT-NAME-HERE}2hdf -i {INPUT-NAME} -o output-hdf-name.json
+\```
+```
 
-  - 10j. Commit your changes and mark your pull request as 'ready for review'. You should request for a code review from members of the SAF team and edit your code as necessary. Once approved, merged, and [released](https://github.com/mitre/saf/wiki/Creating-a-Release-of-the-SAF-CLI), your mapper will be callable using the SAF CLI.
+14. Commit your changes and mark your pull request as 'ready for review'. You should request for a code review from members of the SAF team and edit your code as necessary. Once approved, merged, and [released](https://github.com/mitre/saf/wiki/Creating-a-Release-of-the-SAF-CLI), your mapper will be callable using the SAF CLI.
 
 ### Mapper Creation Skeletons <a name="skeleton"></a>
 
