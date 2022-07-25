@@ -7,3 +7,5 @@
 * Attach artifacts from Actions
 * Wait for push-to-npm on release to complete
 * Update the SAF Github Action Dependency
+* Update tarball in https://github.com/mitre/homebrew-saf to reflect proper version
+* Update "sha256" hash in https://github.com/mitre/homebrew-saf
