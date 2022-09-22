@@ -3,8 +3,8 @@
 * Run npm install
 * Commit this change, associate a tag with the commit
 * Watch the Github actions workflow for Windows/Linux/macOS builds, download the artifacts
-  - `saf-[version]-amd64.deb, saf-[version]-armd64.pkg, saf-[version]-armel.deb`
-  - `saf-[version]-x64.exe, saf-[version]-x64.pkg, saf-[version]-x86.exe`
+  - `saf-v[version]-amd64.deb, saf-v[version]-armd64.pkg, saf-v[version]-armel.deb`
+  - `saf-v[version]-x64.exe, saf-v[version]-x64.pkg, saf-v[version]-x86.exe`
 * Associate the tags with the drafted release (include "## What's New" in the description)
 * Attach artifacts from Actions
   - Files listed in step above (download the artifacts)
