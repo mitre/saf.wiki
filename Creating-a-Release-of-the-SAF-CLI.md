@@ -14,4 +14,16 @@
 * Update tarball in https://github.com/mitre/homebrew-saf to reflect proper version
   - Update the file `saf-cli.rb` variable `url` (This has been automated - once verified we can remove this step)
 * Update "sha256" hash in https://github.com/mitre/homebrew-saf
-  - Update the file `saf-cli.rb` variable `sha256` (This has been automated - once verified we can remove this step)
+  - Go to that repo
+  - Bump the version number in the url
+  - `wget` that url (which points to a tgz file) and get its sha:
+  ```
+  example
+  $ wget https://registry.npmjs.org/@mitre/saf/-/saf-1.1.14.tgz
+  ...wget output...
+  $ openssl sha256 < saf-1.1.14.tgz
+  d42e380dead3c3634b0627b90e2385a2fe8b9f8c357134263cb15ce7089ca7e5
+  ```
+  - Replace the sha with the new one
+  - Commit and push
+  - (This process is currently in the works of being automated)
