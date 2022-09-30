@@ -6,7 +6,7 @@
   - `saf-v[version]-amd64.deb, saf-v[version]-arm64.pkg, saf-v[version]-armel.deb`
   - `saf-v[version]-x64.exe, saf-v[version]-x64.pkg, saf-v[version]-x86.exe`
 * Associate the tags with the drafted release (include "## What's New" in the description)
-* Attach artifacts the aforementioned, renamed artifacts
+* Attach the aforementioned, renamed artifacts to the draft release
 * Publish release
 * Wait for push-to-npm on release to complete
 * Update the SAF Github Action Dependency
