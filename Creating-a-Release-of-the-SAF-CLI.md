@@ -8,6 +8,7 @@
 * Associate the tags with the drafted release (include "## What's New" in the description)
 * Attach artifacts from Actions
   - Files listed in step above (download the artifacts)
+* Publish release
 * Wait for push-to-npm on release to complete
 * Update the SAF Github Action Dependency
   - [SAF Action Release](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
