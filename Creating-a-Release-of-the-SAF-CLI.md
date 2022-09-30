@@ -11,10 +11,8 @@
 * Wait for push-to-npm on release to complete
 * Update the SAF Github Action Dependency
   - [SAF Action Release](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
-* Update tarball in https://github.com/mitre/homebrew-saf to reflect proper version
-  - Update the file `saf-cli.rb` variable `url` (This has been automated - once verified we can remove this step)
-* Update "sha256" hash in https://github.com/mitre/homebrew-saf
-  - Go to that repo
+* Update the Homebrew Formula at https://github.com/mitre/homebrew-saf
+  - Go to that repo and open the formula for editing
   - Bump the version number in the url
   - `wget` that url (which points to a tgz file) and get its sha:
   ```
