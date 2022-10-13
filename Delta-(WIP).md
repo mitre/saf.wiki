@@ -13,4 +13,7 @@
 ## What delta will NOT change:
 - FORMATTING, it will get worse :)
 
-- maybe compare the .xml with the updated version to see if anything else changed?
+## Other notable things:
+- delta takes lines that are not labeled with 'desc' and sticks them in at the bottom (between tags and Inspec code)
+- formatting should be adjusted, maybe having 2 runs - 1 for formatting the files in a way that delta likes, and then the 2nd run being delta?
+- if the controls are formatted to be 80 lines, or not formatted, delta spits out the same behavior with the extra text
