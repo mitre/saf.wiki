@@ -1,7 +1,10 @@
 * Make sure you're on the most recent commit on the SAF CLI
 * Bump the version number in package.json (probably a good idea to up the version of any of the monorepo dependencies in here as well)
 * Run npm install
-* Commit this change, associate a tag with the commit
+* Commit this change, associate a tag with the commit, and push them up
+  - `git commit --signoff -m "[version]"`
+  - `git tag -a -m "" [version]`
+  - `git push --atomic origin main [version]`
 * Watch the Github actions workflow for Windows/Linux/macOS builds, download and rename the artifacts
   - `saf-v[version]-amd64.deb, saf-v[version]-arm64.pkg, saf-v[version]-armel.deb`
   - `saf-v[version]-x64.exe, saf-v[version]-x64.pkg, saf-v[version]-x86.exe`
