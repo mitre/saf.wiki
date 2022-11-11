@@ -1,5 +1,5 @@
 * Make sure you're on the most recent commit on the SAF CLI
-* Bump the version number in package.json
+* Bump the version number in package.json (probably a good idea to up the version of any of the monorepo dependencies in here as well)
 * Run npm install
 * Commit this change, associate a tag with the commit
 * Watch the Github actions workflow for Windows/Linux/macOS builds, download and rename the artifacts
