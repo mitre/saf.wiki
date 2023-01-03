@@ -1,7 +1,7 @@
 * Make sure you're on the most recent commit on the SAF CLI
 * Bump the version number in package.json (probably a good idea to up the version of any of the monorepo dependencies in here as well)
 * Run npm install
-* Commit this change, associate a version tag with the commit (for example, "v1.0.0"), and push them up
+* Commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
   - `git commit --signoff -m "[version]"`
   - `git tag -a -m "brief description of change" [version]`
   - `git push --atomic origin main [version]`
