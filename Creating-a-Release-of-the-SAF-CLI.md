@@ -1,5 +1,5 @@
 * Make sure you're on the most recent commit on the SAF CLI
-* Bump the version number in package.json (probably a good idea to up the version of any of the monorepo dependencies in here as well)
+* Bump the version number in package.json and in VERSION file (probably a good idea to up the version of any of the monorepo dependencies in here as well)
 * Run npm install
 * Commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
   - `git commit --signoff -m "[version]"`
@@ -12,7 +12,7 @@
   - `saf-v[version]-x64.exe`
   - `saf-v[version]-x64.pkg`
   - `saf-v[version]-x86.exe`
-* Associate the tags with the drafted release (include "## What's New" in the description)
+* Associate the tags with the drafted release (remove"## New Features", include "## What's New" in the description)
 * Attach the aforementioned, renamed artifacts to the draft release
 * Publish release
 * Wait for push-to-npm on release to complete
