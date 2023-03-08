@@ -1,6 +1,10 @@
 * Make sure you're on the most recent commit on the SAF CLI
 * Bump the version number in the VERSION file and package.json (probably a good idea to up the version of any of the monorepo/MITRE dependencies in here as well)
-* Run npm install
+* Run `npm install`
+* Validate that everything still works
+  - Run `npm pack`
+    - Does a fresh build, checks for type issues, etc.
+  - Run `npm run test`
 * Commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
   - `git commit --signoff -m "[version]"`
   - `git tag -a -m "brief description of change" [version]`
