@@ -5,7 +5,8 @@
   - Run `npm pack`
     - Does a fresh build, checks for type issues, etc.
   - Run `npm run test`
-* Commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
+* Add these changes, commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
+  - `git add` the relevant files
   - `git commit --signoff -m "[version]"`
   - `git tag -a -m "brief description of change" [version]`
   - `git push --atomic origin main [version]`
