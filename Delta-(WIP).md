@@ -33,9 +33,11 @@ Style/WordArray:
    - Run the `inspec json` command to create the InSpec Profile JSON file to be used in the `saf generate delta` command. The full command is: `inspec json <path to your InSpec profile> > <path to the file to generate profile.json>` For example, from the InSpec profile directory, the command could be `inspec json . > profile.json`.
 
 
-## To use delta:
-- make sure you've updated to the newest saf-cli (current version is listed on the repo)
-- `inspec json . > profile.json`
+## To use delta, make you sure you have:
+- The newest saf-cli (current version is listed on the repo)
+- The InSpec Profile JSON file
+- The updated guidance file
+Then, run
 - `saf generate delta [arguments]`
 
 ## What delta will change:
