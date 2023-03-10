@@ -28,13 +28,15 @@ Style/WordArray:
 ## Prepare your environment 
 - Download new guidance from [DISA](https://public.cyber.mil/stigs/downloads/) for the appropriate profile. This will typically download a zip file on your machine. Unzip the downloaded folder and identify the `<name>xccdf.xml` file.
  
-- 
+- Create the InSpec Profile JSON file. 
+   - Clone or download the InSpec profile locally.    
+   - Run the `inspec json` command to create the InSpec Profile JSON file to be used in the `saf generate delta` command. For example: `inspec json <path to your InSpec profile> <path to the file to generate profile.json>`
 
 
 ## To use delta:
 - make sure you've updated to the newest saf-cli (current version is listed on the repo)
-- $ inspec json . > profile.json 
-- $ saf generate delta [stuff]
+- `inspec json . > profile.json`
+- `saf generate delta [arguments]`
 
 ## What delta will change:
 - for the control ID, title, default text, check text, and fix text - delta replaces the single quotes with double quotes
