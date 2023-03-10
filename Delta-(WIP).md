@@ -1,3 +1,27 @@
+## Profile prep - Before running delta
+To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, you can:
+
+<details>
+    <summary>1. Run cookstyle</summary>
+
+- Install the cookstyle gem on your development environment
+
+    a. To install the gem use: gem install cookstyle
+
+    b. To verify that the gem is install use: gem list cookstyle
+- Create a .rubocop.yml file with the contents listed below. Alternatively you could modify this setting via the command line.
+```
+Style/WordArray:
+  Description: 'Use %w or %W for an array of words. (https://rubystyle.guide#percent-w)'
+  Enabled : false
+```
+- Run `cookstyle -a ./controls` to modify the expected controls to be in the cookstyle format
+- Run any tests that you may have for your profile
+
+</details>
+
+2. Run the SAF CLI command `saf generate format`
+
 ## To use delta:
 - make sure you've updated to the newest saf-cli (current version is listed on the repo)
 - $ inspec json . > profile.json 
@@ -11,7 +35,6 @@
 (ex: 'name' --> name ~ stuff like that^)
 
 ## What delta will NOT change:
-- FORMATTING, it will get worse :)
 
 ## Other notable things:
 - this was the original delta branch: https://github.com/mitre/saf/pull/485 (has been pushed into this repo)
