@@ -25,6 +25,11 @@ Style/WordArray:
 
 </details>
 
+## Prepare your environment 
+- Download new guidance from [DISA](https://public.cyber.mil/stigs/downloads/) for the appropriate profile. This will typically download a zip file on your machine. Unzip the downloaded folder and identify the `<name>xccdf.xml` file.
+ 
+- 
+
 
 ## To use delta:
 - make sure you've updated to the newest saf-cli (current version is listed on the repo)
