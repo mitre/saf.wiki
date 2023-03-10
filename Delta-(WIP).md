@@ -40,6 +40,9 @@ Style/WordArray:
 Then, run
 - `saf generate delta [arguments]`
 
+<details>
+    <summary>Previous Delta Notes</summary>
+
 ## What delta will change:
 - for the control ID, title, default text, check text, and fix text - delta replaces the single quotes with double quotes
 - for each tag at the bottom, the name loses its single quotes, and the values for each tag are now in double quotes
@@ -55,3 +58,5 @@ Then, run
 - formatting should be adjusted, maybe having 2 runs - 1 for formatting the files in a way that delta likes, and then the 2nd run being delta?
 - if the controls are formatted to be 80 lines, or not formatted, delta spits out the same behavior with the extra text
 - parameterizing stuff
+
+</details>
