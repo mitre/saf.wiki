@@ -20,7 +20,11 @@ Style/WordArray:
 
 </details>
 
-2. Run the SAF CLI command `saf generate format`
+<details>
+    <summary>2. Run the SAF CLI command `saf generate format`</summary>
+
+</details>
+
 
 ## To use delta:
 - make sure you've updated to the newest saf-cli (current version is listed on the repo)
