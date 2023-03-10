@@ -30,7 +30,7 @@ Style/WordArray:
  
 - Create the InSpec Profile JSON file. 
    - Clone or download the InSpec profile locally.    
-   - Run the `inspec json` command to create the InSpec Profile JSON file to be used in the `saf generate delta` command. For example: `inspec json <path to your InSpec profile> <path to the file to generate profile.json>`
+   - Run the `inspec json` command to create the InSpec Profile JSON file to be used in the `saf generate delta` command. The full command is: `inspec json <path to your InSpec profile> > <path to the file to generate profile.json>` For example, from the InSpec profile directory, the command could be `inspec json . > profile.json`.
 
 
 ## To use delta:
