@@ -1,4 +1,10 @@
 ## Profile prep - Before running delta
+If the Inspect profile skeleton environment is not established, use the SAF CLI generate xccdf_benchmark2inspec_stub to set up the development environment.
+
+Example: `saf generate xccdf_benchmark2inspec_stub -i [xccdf.exml file] -o [output directory]`
+
+*NOTE*: Use the -h for additional command liner help
+
 To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, you can:
 
 <details>
@@ -6,16 +12,16 @@ To minimize the changes to only the meaningful changes based on the guidance upd
 
 - Install the cookstyle gem on your development environment
 
-    a. To install the gem use: gem install cookstyle
+    a. To install the gem use: `gem install cookstyle`
 
-    b. To verify that the gem is install use: gem list cookstyle
-- Create a .rubocop.yml file with the contents listed below. Alternatively you could modify this setting via the command line.
+    b. To verify that the gem is install use: `gem list cookstyle`
+- Create a `.rubocop.yml` file with the contents listed below. Alternatively you could modify this setting via the command line.
 ```
 Style/WordArray:
   Description: 'Use %w or %W for an array of words. (https://rubystyle.guide#percent-w)'
   Enabled : false
 ```
-- Run `cookstyle -a ./controls` to modify the expected controls to be in the cookstyle format
+- Run `cookstyle -a ./controls` to lint (modify) the controls into cookstyle format
 - Run any tests that you may have for your profile
 
 </details>
@@ -30,7 +36,11 @@ Style/WordArray:
  
 - Create the InSpec Profile JSON file. 
    - Clone or download the InSpec profile locally.    
-   - Run the `inspec json` command to create the InSpec Profile JSON file to be used in the `saf generate delta` command. The full command is: `inspec json <path to your InSpec profile> > <path to the file to generate profile.json>` For example, from the InSpec profile directory, the command could be `inspec json . > profile.json`.
+   - Run the `inspec json` command to create the InSpec Profile JSON file to be used in the `saf generate delta` command. The full command is:
+
+      `inspec json <path to your InSpec profile> > <path to the file to generate profile.json>`
+
+     For example, from the InSpec profile directory, the command could be `inspec json . > profile.json`.
 
 
 ## To use delta, make you sure you have:
