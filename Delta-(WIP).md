@@ -1,9 +1,11 @@
 ## Profile prep - Before running delta
-If the Inspect profile skeleton environment is not established, use the SAF CLI generate xccdf_benchmark2inspec_stub to set up the development environment.
+If the InSpec profile skeleton environment is not established, use the SAF CLI generate xccdf_benchmark2inspec_stub rather than the SAF CLI `saf generate delta` command The `delta` command is used to update an existing profile.
 
-Example: `saf generate xccdf_benchmark2inspec_stub -i [xccdf.exml file] -o [output directory]`
-
-*NOTE*: Use the -h for additional command liner help
+*NOTE*: Use the -h for additional command line help
+For example:
+`saf generate -h`
+`saf generate xccdf_benchmark2inspec_stub -h`
+`saf generate delta -h`
 
 To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, you can:
 
