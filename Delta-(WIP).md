@@ -3,9 +3,9 @@ If the InSpec profile skeleton environment is not established, use the SAF CLI g
 
 *NOTE*: Use the -h for additional command line help
 For example:
-`saf generate -h`
-`saf generate xccdf_benchmark2inspec_stub -h`
-`saf generate delta -h`
+* `saf generate -h`
+* `saf generate xccdf_benchmark2inspec_stub -h`
+* `saf generate delta -h`
 
 To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, you can:
 
