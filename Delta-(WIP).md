@@ -1,11 +1,5 @@
 ## Profile prep - Before running delta
-If the InSpec profile does not already exist, use the `saf generate xccdf_benchmark2inspec_stub` rather than the `saf generate delta` command. The `delta` command is used to update an existing profile.
-
-*NOTE*: Use the -h for additional command line help.
-For example:
-* `saf generate -h`
-* `saf generate xccdf_benchmark2inspec_stub -h`
-* `saf generate delta -h`
+For instruction on how to developed an InSpec Profile visit the [How to generate an InsPec profile](https://github.com/mitre/inspec/wiki/How-to-generate-an-InSpec-Profile)
 
 To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, you can:
 
