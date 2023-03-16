@@ -39,7 +39,7 @@ Style/WordArray:
      For example, from the InSpec profile directory, the command could be `inspec json . > profile.json`.
 
 
-## To use delta, make you sure you have:
+## To use delta, make sure you have:
 - The newest saf-cli (current version is listed on the repo)
 - The InSpec Profile JSON file
 - The updated guidance file
