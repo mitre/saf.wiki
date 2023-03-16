@@ -1,7 +1,7 @@
 ## Profile prep - Before running delta
 For instruction on how to developed an InSpec Profile visit the [How to generate an InsPec profile](https://github.com/mitre/inspec/wiki/How-to-generate-an-InSpec-Profile)
 
-To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, you can:
+To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, perform the following action on the repository you're implementing the delta process:
 
 <details>
     <summary>1. Run cookstyle</summary>
