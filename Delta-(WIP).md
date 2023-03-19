@@ -24,7 +24,8 @@ Style/WordArray:
 
 <details>
     <summary>2. Run the SAF CLI command `saf generate update_controls`</summary>
-Prior of running the delta process run the saf cli update_controls to check and update the controls Id with the provided XCCDF guidance's. The process checks if the new guidance's change the control numbers, if they have changed, if updates the controls to the new value. This minimizes the delta output content and makes for better and easier visualization of the modification provided by the Delta process.
+
+Prior of running the delta process run the saf cli `update_controls` to check and update the controls Id with the provided XCCDF guidance's. The process checks if the new guidance's change the control numbers, if they have changed, if updates the controls to the new value. This minimizes the delta output content and makes for better and easier visualization of the modification provided by the Delta process.
 
 </details>
 
