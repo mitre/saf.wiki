@@ -49,6 +49,13 @@ Then, run
 - `saf generate delta [arguments]`
 
 <details>
+    <summary>Update Controls Diagram</summary>
+
+![update_controls drawio](https://user-images.githubusercontent.com/13986875/228627870-1dee0af4-9d75-4eb0-b8a7-c58a9ce308a4.png)
+
+</details>
+
+<details>
     <summary>Previous Delta Notes</summary>
 
 ## What delta will change:
