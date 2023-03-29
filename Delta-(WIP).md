@@ -51,8 +51,7 @@ Then, run
 <details>
     <summary>Update Controls Diagram</summary>
 
-![update_controls drawio](https://user-images.githubusercontent.com/13986875/228627870-1dee0af4-9d75-4eb0-b8a7-c58a9ce308a4.png)
-
+![update_controls drawio](https://user-images.githubusercontent.com/13986875/228628448-ad6b9fd9-d165-4e65-95e2-a951031d19e2.png)
 </details>
 
 <details>
