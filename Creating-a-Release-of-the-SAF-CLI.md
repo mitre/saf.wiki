@@ -23,17 +23,4 @@
 * Wait for push-to-npm on release to complete
 * Update the SAF Github Action Dependency
   - [SAF Action Release](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
-* Update the Homebrew Formula at https://github.com/mitre/homebrew-saf
-  - Go to that repo and open the [formula ruby file](https://github.com/mitre/homebrew-saf/blob/main/Formula/saf-cli.rb) for editing
-  - Bump the version number in the url
-  - `wget` that url (which points to a tgz file) and get its SHA using `openssl`:
-  ```
-  example
-  $ wget https://registry.npmjs.org/@mitre/saf/-/saf-1.1.14.tgz
-  ...wget output...
-  $ openssl sha256 < saf-1.1.14.tgz
-  d42e380dead3c3634b0627b90e2385a2fe8b9f8c357134263cb15ce7089ca7e5
-  ```
-  - Replace the SHA in the Formula file with the new one
-  - Commit and push
-  - (This process is currently in the works of being automated)
+* Validate that the Homebrew Formula at https://github.com/mitre/homebrew-saf was automatically updated
