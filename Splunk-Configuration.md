@@ -4,6 +4,8 @@ In order to use `hdf2splunk`, you have to update your Splunk service in a few pl
 1. Update your Spunk Server to support the larger data requirements of HDF files
 2. Setup SSL so `hdf2splunk` can securely transmit your data
 
+***NOTE*** To run Splunk from a docker container references [Splunk in Docker](https://hub.docker.com/r/splunk/splunk/)
+
 ## 1. Splunk Server Servies
 
 ### limits.conf [docs](https://docs.splunk.com/Documentation/Splunk/8.2.5/Admin/Limitsconf)
