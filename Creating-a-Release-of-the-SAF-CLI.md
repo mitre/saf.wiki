@@ -1,5 +1,5 @@
 * Make sure you're on the most recent commit on the SAF CLI
-* Bump the version number in the VERSION file and package.json (probably a good idea to up the version of any of the monorepo/MITRE dependencies in here as well)
+* Bump the version number in the `VERSION` file and `package.json` (probably a good idea to up the version of any of the monorepo/MITRE dependencies in here as well)
 * Run `npm install`
 * Validate that everything still works
   - Run `npm pack`
