@@ -10,7 +10,7 @@
   - `git commit --signoff -m "[version]"`
   - `git tag -a -m "brief description of change" [version]`
   - `git push --atomic origin main [version]`
-* Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [Windows/Linux builds](https://github.com/mitre/saf/actions/workflows/build-binary.yml) and for the [macOS builds](https://github.com/mitre/saf/actions/workflows/build-macos.yml). Download and rename the artifacts:
+* Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [Windows/Linux builds](https://github.com/mitre/saf/actions/workflows/build-binary.yml) and for the [macOS builds](https://github.com/mitre/saf/actions/workflows/build-macos.yml) to finish. Download and rename the artifacts:
   - `saf-v[version]-amd64.deb`
   - `saf-v[version]-arm64.pkg`
   - `saf-v[version]-armel.deb`
