@@ -6,7 +6,7 @@
     - Does a fresh build, checks for type issues, etc.
   - Run `npm run test`
 * Add these changes, commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
-  - `git add` the relevant files (Do not add the .tgz file that may have been created by the `npm run prepack` step)
+  - `git add` the relevant files ***(Do not add the .tgz file that may have been created by the `npm run prepack` step)***
   - `git commit --signoff -m "[version]"`
   - `git tag -a -m "brief description of change" [version]`
   - `git push --atomic origin main [version]`
