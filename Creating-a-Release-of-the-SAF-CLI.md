@@ -19,6 +19,7 @@
   - `saf-v[version]-x86.exe`
 * Associate the tags with the drafted release (remove"## New Features", include "## What's New" in the description)
 * Attach the aforementioned, renamed artifacts to the draft release
+* Make sure that the `Set as the latest release` checkbox is selected
 * Publish release
 * Wait for push-to-npm on release to complete
 * Update the SAF Github Action Dependency
