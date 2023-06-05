@@ -42,3 +42,7 @@ To run/test your commands and converters use `npm run dev -- <saf-cli-command>`.
 ```bash
 npm run dev -- convert burpsuite2hdf -i dummy/file.xml -o dummy/output.json
 ```
+If this command does not work, Build the SAF-CLI locally and run convert command by first running `npm run prepack`. This will build and create the `bin` directory at root.  Then run `./bin/run convert <converter> -i <path-to-file> -o <path-to-output>.json`
+```bash
+./bin/run convert burpsuite2hdf - dummy/file.xml - dummy/output.json`
+```
