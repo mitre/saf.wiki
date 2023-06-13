@@ -21,7 +21,7 @@
 * Attach the aforementioned, renamed artifacts to the draft release
 * Make sure that the `Set as the latest release` checkbox is selected
 * Publish release
-* Wait for push-to-npm on release to complete
+* Wait for [push-to-npm on release](https://github.com/mitre/saf/actions/workflows/push-to-npm-gpr.yml) to complete
 * Update the SAF Github Action Dependency
   - [SAF Action Release](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
 * Validate that the Homebrew Formula at https://github.com/mitre/homebrew-saf was automatically updated
