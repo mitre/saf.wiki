@@ -1,3 +1,6 @@
+NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](https://github.com/mitre/saf/releases), check the [Actions](https://github.com/mitre/saf/actions) and ensure that all `dependabot` actions have executed successfully.
+---
+
 1. Make sure you're on the most recent commit on the SAF CLI by running `git pull`.
 2. Bump the SAF CLI version number in the `VERSION` file and `package.json`
     - It is a good idea to manually check and update the version of any `@mitre`  dependencies in the `package.json` file.
