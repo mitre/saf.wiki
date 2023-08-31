@@ -16,6 +16,24 @@ To minimize the changes to only the meaningful changes based on the guidance upd
 Style/WordArray:
   Description: 'Use %w or %W for an array of words. (https://rubystyle.guide#percent-w)'
   Enabled : false
+
+Style/RedundantPercentQ:
+  Enabled: true
+
+Style/NestedParenthesizedCalls:
+  Enabled: false
+
+Style/TrailingCommaInHashLiteral:
+  Description: 'https://docs.rubocop.org/rubocop/cops_style.html#styletrailingcommainhashliteral'
+  Enabled: true
+  EnforcedStyleForMultiline: no_comma
+
+Style/TrailingCommaInArrayLiteral:
+  Enabled: true
+  EnforcedStyleForMultiline: no_comma
+
+Style/BlockDelimiters:
+  Enabled: false
 ```
 - Run `cookstyle -a ./controls` to lint (modify) the controls into cookstyle format
 - Run any tests that you may have for your profile
@@ -23,9 +41,9 @@ Style/WordArray:
 </details>
 
 <details>
-    <summary>2. Run the SAF CLI command `saf generate update_controls`</summary>
+    <summary>2. Run the SAF CLI command `saf generate update_controls4delta`</summary>
 
-Prior of running the delta process run the saf cli `update_controls` to check and update the controls Id with the provided XCCDF guidance's. The process checks if the new guidance's change the control numbers, if they have changed, if updates the controls to the new value. This minimizes the delta output content and makes for better and easier visualization of the modification provided by the Delta process.
+Prior of running the delta process run the saf cli `update_controls4delta` to check and update the controls Id with the provided XCCDF guidance's. The process checks if the new guidance's change the control numbers, if they have changed, if updates the controls to the new value. This minimizes the delta output content and makes for better and easier visualization of the modification provided by the Delta process.
 
 </details>
 
