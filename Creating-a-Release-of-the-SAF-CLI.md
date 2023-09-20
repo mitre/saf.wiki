@@ -15,13 +15,13 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
     - `git tag -a -m "brief description of change" [version]`
     - `git push --atomic origin main [version]`
 6. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [Windows/Linux builds](https://github.com/mitre/saf/actions/workflows/build-binary.yml) and for the [macOS builds](https://github.com/mitre/saf/actions/workflows/build-macos.yml) to finish. Download, unzip, and rename the artifacts:
- - Debian (zip file containing the following)
+ - Mac OS (zip file containing the following)
     - `saf-v[version]-x64.pkg`
     - `saf-v[version]-arm64.pkg`
  - Windows (individual downloads - not zipped)
     - `saf-v[version]-x64.exe`
     - `saf-v[version]-x86.exe`
- - Mac OS (zip file containing the following)
+ - Debian (zip file containing the following)
     - `saf-v[version]-amd64.deb`
     - `saf-v[version]-arm64.deb`
     - `saf-v[version]-armel.deb`
