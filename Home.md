@@ -25,7 +25,7 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
       <td>
         <a href="https://github.com/mitre/saf/wiki/Splunk-Configuration/">Splunk Configuration</a>
       </td>
-      <td>Documentation on how to configure Splunk to use with the `hdf2splunk` CLI</td>
+      <td>Documentation on how to configure Splunk to use with the <code>hdf2splunk</code> CLI</td>
     </tr>
     <tr>
       <td>
@@ -37,7 +37,7 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
       <td>
         <a href="https://github.com/mitre/saf/wiki/Validation-with-Thresholds/">Validation with Thresholds</a>
       </td>
-      <td>Documentation about how to do `Validation of compliance` via the SA CLI</td>
+      <td>Documentation about how to do <code>Validation of compliance</code> via the SA CLI</td>
     </tr>
     <tr>
       <td colspan=2><strong>Developers Corner</strong></td>
