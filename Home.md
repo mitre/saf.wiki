@@ -1,1 +1,77 @@
-Welcome to the SAF CLI wiki! See the list to the right for more information.
+### Welcome to the SAF CLI wiki! 
+
+The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) brings together applications, techniques, libraries, and tools developed by MITRE and the security community to streamline security automation for systems and DevOps pipelines.
+
+---
+
+<table border=1 width=100%>
+  <thead>
+    <tr>
+      <th width=40%">Content</th>
+      <th width=60%">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan=2><strong>Common Instructions</strong></td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/Creating-a-Release-of-the-SAF-CLI/">How to create a SAF CLI release</a>
+      </td>
+      <td>Documents the process for creating a SAF CLI release</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/Splunk-Configuration/">Splunk Configuration</a>
+      </td>
+      <td>Documentation on how to configure Splunk to use with the `hdf2splunk` CLI</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/Supplement-HDF-files-with-additional-information-(ex.-%60passthrough%60,-%60target%60)">Supplement HDF Configuration</a>
+      </td>
+      <td>Documentation on how to configure supplement (ex. read or modify) elements that provide contextual information in an HDF file such as passthrough or target</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/Validation-with-Thresholds/">Validation with Thresholds</a>
+      </td>
+      <td>Documentation about how to do `Validation of compliance` via the SA CLI</td>
+    </tr>
+    <tr>
+      <td colspan=2><strong>Developers Corner</strong></td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/Delta-(WIP)">SAF CLI Delta Process</a>
+      </td>
+      <td>Provides information about how to invoke the SAF CLI Delta process</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/HDF-Mapper-and-Converter-Creation-Guide-(for-SAF-CLI-&-Heimdall2)">Mapper Creation Guide for HDF Converters</a>
+      </td>
+      <td>HDF Mapper and Converter Creation Guide (for SAF CLI & Heimdall2)</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper">How to recommend development of a mapper</a>
+      </td>
+      <td>Documentation on how to develop a mapper</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-HDF-Converters-in-the-SAF-CLI">Use unreleased version of HDF Converters in the SAF CLI</a>
+      </td>
+      <td>Documentation about how to use an unreleased version (example: from a branch) of HDF Converters in the SAF CLI</td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-Heimdall-Lite-in-the-SAF-CLI">Use unreleased version of Heimdall Lite in the SAF CLI</a>
+      </td>
+      <td>Documentation on how to use an unreleased version (example: from a branch) of Heimdall Lite in the SAF CLI</td>
+    </tr>
+
+  </tbody>
+</table>
