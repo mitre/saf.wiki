@@ -18,10 +18,8 @@ _**Support utility for security automation**_
 * [Validation with Thresholds](https://github.com/mitre/saf/wiki/Validation-with-Thresholds/)
 ***
 ### Developers Corner
-* [Heimdall Architecture Information](https://github.com/mitre/heimdall2/wiki/%5BWIP%5D-Heimdall-Architecture-Information#server-deployments-diagram)
-* [Heimdall Class Diagrams](https://github.com/mitre/heimdall2/wiki/Heimdall-Class-Diagrams)
-* [Heimdall Development Tips & Tricks](https://github.com/mitre/heimdall2/wiki/Heimdall-Development-Tips-&-Tricks)
-* [Heimdall Frontend Components](https://github.com/mitre/heimdall2/wiki/Heimdall-Frontend-Components)
-* [Heimdall Interface Connections](https://github.com/mitre/heimdall2/wiki/Heimdall-Interface-Connections)
-* [Heimdall Processes Documentation](https://github.com/mitre/heimdall2/wiki/Heimdall-Processes-Documentation)
-* [Troubleshooting](https://github.com/mitre/heimdall2/wiki/Troubleshooting)
+* [SAF CLI Delta Process](https://github.com/mitre/saf/wiki/Delta-(WIP))
+* [Mapper Creation Guide for HDF Converters](https://github.com/mitre/saf/wiki/HDF-Mapper-and-Converter-Creation-Guide-(for-SAF-CLI-&-Heimdall2))
+* [How to recommend development of a mapper](https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper)
+* [Use unreleased version of HDF Converters in the SAF CLI](https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-HDF-Converters-in-the-SAF-CLI)
+* [Use unreleased version of Heimdall Lite in the SAF CLI](https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-Heimdall-Lite-in-the-SAF-CLI)
