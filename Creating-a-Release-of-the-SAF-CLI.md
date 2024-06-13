@@ -1,6 +1,6 @@
 NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](https://github.com/mitre/saf/releases), check the [Actions](https://github.com/mitre/saf/actions) and ensure that all `dependabot` actions have executed successfully.
 ---
-> _**We are currently automating the release process. Steps 1 trough 5 are now automated by invoking the `release-prep.sh` script located at the root of the repository**_
+> _**We are currently automating the release process. Steps 1 through 5 are now automated by invoking the `release-prep.sh` script located at the root of the repository**_
 
 1. Make sure you're on the most recent commit on the SAF CLI by running `git pull`.
 2. Bump the SAF CLI version number in the `VERSION` file and `package.json`
