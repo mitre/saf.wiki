@@ -26,7 +26,7 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
     - `saf-v[version]-amd64.deb`
     - `saf-v[version]-arm64.deb`
     - `saf-v[version]-armel.deb`
- - Dnf-based distros like RHEL
+ - Dnf-based distros like RHEL (single file)
     - `saf-v[version]-noarch.rpm`
 
 7. Associate the tags with the drafted release (replace"## New Features", with "## What's New" in the description)
