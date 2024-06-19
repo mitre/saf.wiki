@@ -22,10 +22,12 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
  - Windows (individual downloads - not zipped)
     - `saf-v[version]-x64.exe`
     - `saf-v[version]-x86.exe`
- - Debian (zip file containing the following)
+ - Apt-based distros like Debian (zip file containing the following)
     - `saf-v[version]-amd64.deb`
     - `saf-v[version]-arm64.deb`
     - `saf-v[version]-armel.deb`
+ - Rpm-based distros like RHEL
+    - `saf-v[version]-noarch.rpm`
 
 7. Associate the tags with the drafted release (replace"## New Features", with "## What's New" in the description)
 8. Attach the aforementioned, renamed artifacts to the draft release
