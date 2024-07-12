@@ -10,7 +10,8 @@ _**Support utility for security automation**_
 
 ***
 
-## Table of Content
+# Table of Contents
+## Common Instruction
 * [Home](https://github.com/mitre/saf/wiki)
 * [How to create a release](https://github.com/mitre/saf/wiki/Creating-a-Release-of-the-SAF-CLI/)
 * [Splunk Configuration](https://github.com/mitre/saf/wiki/Splunk-Configuration/)
