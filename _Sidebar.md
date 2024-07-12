@@ -24,3 +24,4 @@ _**Support utility for security automation**_
 * [How to recommend development of a mapper](https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper)
 * [Use unreleased version of HDF Converters in the SAF CLI](https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-HDF-Converters-in-the-SAF-CLI)
 * [Use unreleased version of Heimdall Lite in the SAF CLI](https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-Heimdall-Lite-in-the-SAF-CLI)
+* [How to Create an InSpec Profile Release](https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release)
