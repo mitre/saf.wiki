@@ -72,6 +72,11 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
       </td>
       <td>Documentation on how to use an unreleased version (example: from a branch) of Heimdall Lite in the SAF CLI</td>
     </tr>
-
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release">How to Create an InSpec Profile Release</a>
+      </td>
+      <td>Documents the process for creating an InSpec Profile release</td>
+    </tr>
   </tbody>
 </table>
