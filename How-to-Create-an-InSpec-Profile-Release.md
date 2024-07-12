@@ -2,7 +2,11 @@ The process of creating an InSecc Profile release is as follows (includes clonin
 
 ## Set up the development environment
 * Clone the repo for the InSpec Profile being updated
-* Create a new branch (see how to name the repo [here](https://github.com/mitre/redhat-enterprise-linux-8-stig-baseline/blob/main/README.md#vxryz-branches))
+* Create a new branch. Brach name format is as follows:
+  * `v{x}r{y}.{z}`, the format represent the changes between releases of the benchmark. The values align with the STIG releases for the Benchmark found at the DISA STIG Document Library where:
+    * `{x}` aligns to the Version of the STIG Benchmark,
+    * `{y}` aligns to the Release of the Benchmark, and
+    * `{z}` aligns to the 'Release' of the tagged release of the profile as we fix or improve the tests.
 * Create a pull request (PR) where all changes are tracked
 * Make the necessary updates/modifications
 
