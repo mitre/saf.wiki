@@ -24,11 +24,11 @@ The process of creating an InSecc Profile release is as follows (includes clonin
   - `git push origin tag <tagNameFull>`
   - `git push origin tag <tagNameMajor>`
 
-**Notes:**
-  - To view current tags use the command `git tag`
-  - If annotation is need use the -m when creating the tag (e.g., `git tag -a -m "Annotation goes here" <tagNameFull>`)
-  - The annotation will be displayed in the release notes
-  - Notice that when adding (Re-add) the major release tag the command includes a force flag: `-f`.
+>[!TIP]
+>- To view current tags use the command `git tag`
+>- If annotation is need use the -m when creating the tag (e.g., `git tag -a -m "Annotation goes here" <tagNameFull>`)
+>- The annotation will be displayed in the release notes
+>- Notice that when adding (Re-add) the major release tag the command includes a force flag: `-f`.
   
 ### Update MAJOR version
 - Create the new release tag full name (e.g., tag name full: `v1.13.4`) by invoking the following command:
