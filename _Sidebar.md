@@ -22,6 +22,5 @@ _**Support utility for security automation**_
 * [SAF CLI Delta Process](https://github.com/mitre/saf/wiki/Delta-(WIP))
 * [Mapper Creation Guide for HDF Converters](https://github.com/mitre/saf/wiki/HDF-Mapper-and-Converter-Creation-Guide-(for-SAF-CLI-&-Heimdall2))
 * [How to recommend development of a mapper](https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper)
-* [Use unreleased version of HDF Converters in the SAF CLI](https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-HDF-Converters-in-the-SAF-CLI)
-* [Use unreleased version of Heimdall Lite in the SAF CLI](https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-Heimdall-Lite-in-the-SAF-CLI)
+* [Use unreleased version of a package from the Heimdall monorepo in the SAF CLI](https://github.com/mitre/saf/wiki/Using-an-unreleased-version-of-a-package-from-the-Heimdall-monorepo-in-the-SAF-CLI)
 * [How to Create an InSpec Profile Release](https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release)
