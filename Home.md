@@ -62,15 +62,9 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
     </tr>
     <tr>
       <td>
-        <a href="https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-HDF-Converters-in-the-SAF-CLI">Use unreleased version of HDF Converters in the SAF CLI</a>
+        <a href="https://github.com/mitre/saf/wiki/Using-an-unreleased-version-of-a-package-from-the-Heimdall-monorepo">Use unreleased version of a package from the Heimdall monorepo</a>
       </td>
-      <td>Documentation about how to use an unreleased version (example: from a branch) of HDF Converters in the SAF CLI</td>
-    </tr>
-    <tr>
-      <td>
-        <a href="https://github.com/mitre/saf/wiki/How-to-use-an-unreleased-version-(example:-from-a-branch)-of-Heimdall-Lite-in-the-SAF-CLI">Use unreleased version of Heimdall Lite in the SAF CLI</a>
-      </td>
-      <td>Documentation on how to use an unreleased version (example: from a branch) of Heimdall Lite in the SAF CLI</td>
+      <td>Documentation on how to use an unreleased version (example: from a branch) of a package from the Heimdall monorepo in the SAF CLI</td>
     </tr>
     <tr>
       <td>
