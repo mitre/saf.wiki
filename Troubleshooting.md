@@ -1,1 +1,1 @@
-This page is use to record any issues encountered while configuring, deploying Heimdall, as well as any other development configuration and setup issues. 
+This page is use to record any issues encountered while configuring, deploying the SAF-CLI, as well as any other development configuration and setup issues. 
