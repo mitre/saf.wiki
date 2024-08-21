@@ -24,3 +24,4 @@ _**Support utility for security automation**_
 * [How to recommend development of a mapper](https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper)
 * [Use unreleased version of a package from the Heimdall monorepo in the SAF CLI](https://github.com/mitre/saf/wiki/Using-an-unreleased-version-of-a-package-from-the-Heimdall-monorepo-in-the-SAF-CLI)
 * [How to Create an InSpec Profile Release](https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release)
+* [Troubleshooting](https://github.com/mitre/saf/wiki/Troubleshooting)
