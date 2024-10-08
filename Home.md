@@ -56,6 +56,12 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
     </tr>
     <tr>
       <td>
+        <a href="https://github.com/mitre/saf/wiki/How-to-create-a-SAF-CLI">How to create a SAF CLI</a>
+      </td>
+      <td>Documents the process for creating a SAF CLI</td>
+    </tr>
+    <tr>
+      <td>
         <a href="https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper">How to recommend development of a mapper</a>
       </td>
       <td>Documentation on how to develop a mapper</td>
