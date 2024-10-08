@@ -38,8 +38,8 @@ The objective is to keep the like commands grouped together.
 ## [OCLIF Configuration](https://oclif.io/docs/configuring_your_cli/)
 The `oclif` behavior is configured inside the SAF CLI package.json under the `oclif` section. If the CLI being created does not belong to one of the available topics (oclif -> topics) a new topic needs to be added to the `oclif` section. See [Topics](https://oclif.io/docs/topics) for more information on how to.
 
-## Create a new CLI
-The following code can be used as a starter templplate
+## SAF CLI Template
+The following code can be used as a starter template
 ```
 import {Flags} from '@oclif/core';
 import {BaseCommand} from '../../baseCommand'
@@ -65,4 +65,7 @@ export default class MYCLI extends BaseCommand<typeof MYCLI> {
     }
 }
 ```
-
+## CLI Interactive Template
+[WPI]
+## CLI Supporting Functions
+[WPI]
