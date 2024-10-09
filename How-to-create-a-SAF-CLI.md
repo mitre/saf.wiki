@@ -27,11 +27,11 @@ The SAF source code directory structure is comprised of multiple directories, ea
 Any new SAF CLI command(s) should be added to the `src -> commands` directory inside a directory that indicates what the command is to accomplish. For example, if we are to add commands that connects to other systems like tenable.sc or splunk, we could create a folder inside the `src -> commands` folder and call it interfaces, or a single directory for each interface, like tenable and splunk
 ```
 Example:
-  src            or         src           or         src
-    └─ commands               └─ commands             └─ commands
-             └─ tenable                └─ splunk              └─ interfaces
-                                                                         ├─ tenable 
-                                                                         └─ splunk
+  src/          or         src/           or         src/
+  └── commands/            └── commands/             └── commands/
+     └── tenable.ts            └── splunk.ts              └── interfaces/
+                                                              ├── tenable.ts 
+                                                              └── splunk.ts
 
 ```
 The objective is to keep the like commands grouped together.
