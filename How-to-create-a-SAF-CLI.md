@@ -43,6 +43,7 @@ The following code can be used as a starter template
 ```
 import {Flags} from '@oclif/core';
 import {BaseCommand} from '../../baseCommand'
+import path from 'path'
 
 export default class MYCLI extends BaseCommand<typeof MYCLI> {
     static description = 'Describe what the CLI does - short and to the point'
@@ -61,11 +62,149 @@ export default class MYCLI extends BaseCommand<typeof MYCLI> {
 
     async run(): Promise<any> {
       const {flags} = await this.parse(MYCLI)
+      
+      // Check if we are using the interactive flag
+      let inputFile = ''
+      let outputFile = ''
+
+      if (flags.interactive) {
+        const interactiveFlags = await getFlags() // see CLI Interactive Template
+        inputFile = interactiveFlags.inputFile
+        outputFile = path.join(interactiveFlags.outputDirectory, interactiveFlags.outputFileName)
+      } else if (this.requiredFlagsProvided(flags)) { // see method template bellow
+        inputFile = flags.input as string
+        outputFile = flags.output as string
+      } else {
+        return
+      }
+
       // Implement the CLI code here
+    }
+
+    // Check for required fields template
+    requiredFlagsProvided(flags: { input: any; output: any }): boolean {
+      let missingFlags = false
+      let strMsg = 'Warning: The following errors occurred:\n'
+
+      if (!flags.input) {
+        strMsg += colors.dim('  Missing required flag input file\n')
+        missingFlags = true
+      }
+
+      if (!flags.output) {
+        strMsg += colors.dim('  Missing required flag output (CSV file)\n')
+        missingFlags = true
+      }
+
+      if (missingFlags) {
+        strMsg += 'See more help with -h or --help'
+        this.warn(strMsg)
+      }
+
+      return !missingFlags
     }
 }
 ```
 ## CLI Interactive Template
-[WPI]
+The SAF CLI uses the `inquirer.js` module for interactively ask for the CLI flags, both required and optional flags. Currently the inquirer module being used is the [legacy version of inquirere.js](https://www.npmjs.com/package/inquirer). Once the new inquirer is tested and proven to work with required plugins (like the file tree selection) we will change to the new [@inquirer/prompts](https://github.com/SBoudrias/Inquirer.js)
+
+To use the interactive mode create an asynchronous function that returns an object with the selected answers. The reason for the async is that `inquirer` returns a promise in the form of `inquirer.prompt(questions, answers) -> promise`
+>[!NOTE]
+> If using the `choices` question object type, it may be necessary to increase the node default max listeners (defaults to 10) if more than 10 choices are required.<br>
+> To increase the number of listeners use `EventEmitter.defaultMaxListeners = [number_value]`
+
+### Contiguous Question/Answer Template
+Use the following code as a starter template
+```
+import inquirer from 'inquirer'
+import {EventEmitter} from 'events'
+import inquirerFileTreeSelection from 'inquirer-file-tree-selection-prompt'
+
+async function getFlags(): Promise<any> {
+  // Register the file tree selection plugin
+  inquirer.registerPrompt('file-tree-selection', inquirerFileTreeSelection)
+
+  // Create an array of question objects - this example asks for an input file and an output directory and the filename to be generated in the selected output directory
+  const questions = [
+    {
+      type: 'file-tree-selection',
+      name: 'inputFile',
+      message: 'Select the required JSON input file:',
+      filters: 'json',
+      pageSize: 15,
+      require: true,
+      enableGoUpperDirectory: true,
+      transformer: (input: any) => {
+        const name = input.split(path.sep).pop()
+        const fileExtension =  name.split('.').slice(1).pop()
+        if (name[0] === '.') {
+          return colors.grey(name)
+        }
+
+        if (fileExtension === 'json') {
+          return colors.green(name)
+        }
+
+        return name
+      },
+      validate: (input: any) => {
+        const name = input.split(path.sep).pop()
+        const fileExtension =  name.split('.').slice(1).pop()
+        if (fileExtension !== 'json') {
+          return 'Not a .json file, please select another file'
+        }
+
+        return true
+      },
+    },
+    {
+      type: 'file-tree-selection',
+      name: 'outputDirectory',
+      message: 'Select output directory for the generated file:',
+      pageSize: 15,
+      require: true,
+      onlyShowDir: true,
+      enableGoUpperDirectory: true,
+      transformer: (input: any) => {
+        const name = input.split(path.sep).pop()
+        if (name[0] === '.') {
+          return colors.grey(name)
+        }
+
+        return name
+      },
+    },
+    {
+      type: 'input',
+      name: 'outputFileName',
+      message: 'Specify the output filename (.csv). It will be saved to the previously selected directory:',
+      require: true,
+      default() {
+        return 'default_filename.csv'
+      },
+    },
+  ]
+
+  // Variable used to store the prompts (question and answers)
+  const interactiveValues: {[key: string]: any} = {}
+  
+  // Launch the prompt interface (inquiry session)
+  const ask = inquirer.prompt(questions).then((answers: any) => {
+    for (const envVar in answers) {
+      if (answers[envVar] !== null) {
+        // Save the responses to the return object
+        interactiveValues[question] = answer[question]
+      }
+    }
+  })
+
+  await ask
+  return interactiveValues
+}
+
+```
+
+### Dependent Question/Answer Template
+
 ## CLI Supporting Functions
 [WPI]
