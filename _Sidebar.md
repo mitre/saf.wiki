@@ -19,7 +19,7 @@ _**Support utility for security automation**_
 * [Validation with Thresholds](https://github.com/mitre/saf/wiki/Validation-with-Thresholds/)
 ***
 ### Developers Corner
-* [SAF CLI Delta Process](https://github.com/mitre/saf/wiki/Delta-(WIP))
+* [SAF CLI Delta Process](https://github.com/mitre/saf/wiki/Delta)
 * [Mapper Creation Guide for HDF Converters](https://github.com/mitre/saf/wiki/HDF-Mapper-and-Converter-Creation-Guide-(for-SAF-CLI-&-Heimdall2))
 * [How to create a SAF CLI](https://github.com/mitre/saf/wiki/How-to-create-a-SAF-CLI)
 * [How to recommend development of a mapper](https://github.com/mitre/saf/wiki/How-to-recommend-development-of-a-mapper)
