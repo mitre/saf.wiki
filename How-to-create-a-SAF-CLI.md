@@ -21,6 +21,7 @@ The SAF source code directory structure is comprised of multiple directories, ea
 - node_modules - contains all of the application supporting resources, created when the `npn install` command is executed
 - src - this folder contains all of the SAF CLI commands, it is organized by capabilities
 - test - contains all of the automated tests used to verify available capabilities
+<br>
 
 ### New SAF CLI commands
 New SAF CLI commands should be added to the `src -> commands` directory inside a directory that indicates what the command is to accomplish. For example, if we are to add commands that connects to other systems like tenable.sc or splunk, we could create a folder inside the `src -> commands` folder and call it interfaces, or a single directory for each interface, like tenable and splunk
