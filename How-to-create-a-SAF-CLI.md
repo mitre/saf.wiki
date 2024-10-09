@@ -23,8 +23,8 @@ The SAF source code directory structure is comprised of multiple directories, ea
 - test - contains all of the automated tests used to verify available capabilities
 <br>
 
-### New SAF CLI commands
-New SAF CLI commands should be added to the `src -> commands` directory inside a directory that indicates what the command is to accomplish. For example, if we are to add commands that connects to other systems like tenable.sc or splunk, we could create a folder inside the `src -> commands` folder and call it interfaces, or a single directory for each interface, like tenable and splunk
+### New SAF CLI Command
+Any new SAF CLI command(s) should be added to the `src -> commands` directory inside a directory that indicates what the command is to accomplish. For example, if we are to add commands that connects to other systems like tenable.sc or splunk, we could create a folder inside the `src -> commands` folder and call it interfaces, or a single directory for each interface, like tenable and splunk
 ```
 Example:
   src            or         src           or         src
@@ -206,6 +206,84 @@ async function getFlags(): Promise<any> {
 ```
 
 ### Dependent Question/Answer Template
+Use the following code as a starter template
+```
+import inquirer from 'inquirer'
+import {EventEmitter} from 'events'
+import inquirerFileTreeSelection from 'inquirer-file-tree-selection-prompt'
+
+async function getFlags(): Promise<any> {
+  // Register the file tree selection plugin
+  inquirer.registerPrompt('file-tree-selection', inquirerFileTreeSelection)
+
+  // Create an question object - this example asks if user wants to use an input file, if yes than ask for the file full path
+  const addInputFilePrompt = {
+    type: 'list',
+    name: 'useInputFile',
+    message: 'Include an input file:',
+    choices: ['true', 'false'],
+    default: false,
+    filter(val: string) {
+      return (val === 'true')
+    },
+  }
+  const inputFilePrompt = {
+    type: 'file-tree-selection',
+    name: 'inputFilename',
+    message: 'Select the input filename - in the form of .xml file:',
+    filters: 'xml',
+    pageSize: 15,
+    require: true,
+    enableGoUpperDirectory: true,
+    transformer: (input: any) => {
+      const name = input.split(path.sep).pop()
+      const fileExtension =  name.split('.').slice(1).pop()
+      if (name[0] === '.') {
+        return colors.grey(name)
+      }
+
+      if (fileExtension === 'xml') {
+        return colors.green(name)
+      }
+
+      return name
+    },
+    validate: (input: any) => {
+      const name = input.split(path.sep).pop()
+      const fileExtension =  name.split('.').slice(1).pop()
+      if (fileExtension !== 'xml') {
+        return 'Not a .xml file, please select another file'
+      }
+
+      return true
+    },
+  }
+  
+  // Variable used to store the prompts (question and answers)
+  const interactiveValues: {[key: string]: any} = {}
+  
+  // Launch the prompt interface (inquiry session)
+  let askInputFilename: any
+  const askInputFilePrompt = inquirer.prompt(addOvalFilePrompt).then((addInputFilePrompt : any) => {
+    if (addInputFilePrompt.useInputFile === true) {
+      interactiveValues.useInputFile= true
+      askInputFilename = inquirer.prompt(inputFilePrompt ).then((answer: any) => {
+        for (const question in answer) {
+          if (answer[question] !== null) {
+            interactiveValues[question] = answer[question]
+          }
+        }
+      })
+    } else {
+      interactiveValues.useInputFile= false
+    }
+  }).finally(async () => {
+    await askInputFilename
+  })
+  await askInputFilePrompt
+  return interactiveValues
+}
+```
 
 ## CLI Supporting Functions
 [WPI]
