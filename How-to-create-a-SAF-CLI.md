@@ -46,15 +46,20 @@ import {BaseCommand} from '../../baseCommand'
 import path from 'path'
 
 export default class MYCLI extends BaseCommand<typeof MYCLI> {
-    static description = 'Describe what the CLI does - short and to the point'
+
+  // Note: <%= command.id %> resolves to the command name
+  static readonly usage = '<%= command.id %> -i <ckl-xml> -o <hdf-scan-results-json> [-r]'
+
+    static readonly description = 'Describe what the CLI does - short and to the point'
 
     // Note: the BaseCommand abstract class implements the log level and interactive flags
     static flags = {
       input: Flags.string({char: 'i', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Input file'}),
       output: Flags.string({char: 'o', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Output file'}),
+      includeRaw: Flags.boolean({char: 'r', required: false, description: 'Include raw input file in HDF JSON file'}),
     }
 
-    // Note the config.bin (translates to saf), the <%= command.id %> (translates to command to include package)
+    // Note: <%= config.bin %> resolves to the executable name (i.e., saf, emasser)
     static readonly examples = [
       '<%= config.bin %> <%= command.id %> -i the_input_file -o the_out_put_file',
       '<%= config.bin %> <%= command.id %> --interactive',
@@ -285,4 +290,13 @@ async function getFlags(): Promise<any> {
 ```
 
 ## CLI Supporting Functions
-[WPI]
+CLI helper functions are available in the `cliHelper.ts` TypeScript file.
+
+Functions provided are:
+  - Colorize console log outputs (various colors and combinations)
+  - Data logging for every colorized output
+  - Initialize output log filename (`setProcessLogFileName(fileName: string)`)
+  - Retrieve log output object (`getProcessLogData():  Array<string>`)
+  - Add content to the log data object (`addToProcessLogData(str: string)`)
+  - Save the log output content (`saveProcessLogData()`)
+
