@@ -47,7 +47,9 @@ import path from 'path'
 
 export default class MYCLI extends BaseCommand<typeof MYCLI> {
 
-  // Note: <%= command.id %> resolves to the command name
+  // Notes:
+  // If the variable `usage` is not provided the default is used 
+  // <%= command.id %> resolves to the command name
   static readonly usage = '<%= command.id %> -i <ckl-xml> -o <hdf-scan-results-json> [-r]'
 
     static readonly description = 'Describe what the CLI does - short and to the point'
