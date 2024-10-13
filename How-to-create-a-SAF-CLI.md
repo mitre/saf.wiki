@@ -46,70 +46,79 @@ import {BaseCommand} from '../../baseCommand'
 import path from 'path'
 
 export default class MYCLI extends BaseCommand<typeof MYCLI> {
-
-  // Notes:
-  // If the variable `usage` is not provided the default is used 
+  // Notes: If the variable `usage` is not provided the default is used 
   // <%= command.id %> resolves to the command name
   static readonly usage = '<%= command.id %> -i <ckl-xml> -o <hdf-scan-results-json> [-r]'
+    
+  static readonly description = 'Describe what the CLI does - short and to the point'
 
-    static readonly description = 'Describe what the CLI does - short and to the point'
+  // Note: <%= config.bin %> resolves to the executable name (i.e., saf, emasser)
+  static readonly examples = [
+    '<%= config.bin %> <%= command.id %> -i the_input_file -o the_out_put_file',
+    '<%= config.bin %> <%= command.id %> --interactive',
+  ]
 
-    // Note: the BaseCommand abstract class implements the log level and interactive flags
-    static flags = {
-      input: Flags.string({char: 'i', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Input file'}),
-      output: Flags.string({char: 'o', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Output file'}),
-      includeRaw: Flags.boolean({char: 'r', required: false, description: 'Include raw input file in HDF JSON file'}),
-    }
+  // To describe multiple examples use:
+  static readonly examples = [
+    {
+      description: '\x1B[93mInvoke the command using command line flags\x1B[0m',
+      command: '<%= config.bin %> <%= command.id %> -i the_input_file -o the_out_put_file',
+    },
+    {
+      description: '\x1B[93mInvoke the command interactively\x1B[0m',
+      command: '<%= config.bin %> <%= command.id %> --interactive',
+    },
+  ]
 
-    // Note: <%= config.bin %> resolves to the executable name (i.e., saf, emasser)
-    static readonly examples = [
-      '<%= config.bin %> <%= command.id %> -i the_input_file -o the_out_put_file',
-      '<%= config.bin %> <%= command.id %> --interactive',
-    ]
+  // Note: the BaseCommand abstract class implements the log level and interactive flags
+  static flags = {
+    input: Flags.string({char: 'i', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Input file'}),
+    output: Flags.string({char: 'o', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Output file'}),
+    includeRaw: Flags.boolean({char: 'r', required: false, description: 'Include raw input file in HDF JSON file'}),
+  }
 
-    async run(): Promise<any> {
-      const {flags} = await this.parse(MYCLI)
+  async run(): Promise<any> {
+    const {flags} = await this.parse(MYCLI)
       
-      // Check if we are using the interactive flag
-      let inputFile = ''
-      let outputFile = ''
-
-      if (flags.interactive) {
-        const interactiveFlags = await getFlags() // see CLI Interactive Template
-        inputFile = interactiveFlags.inputFile
-        outputFile = path.join(interactiveFlags.outputDirectory, interactiveFlags.outputFileName)
-      } else if (this.requiredFlagsProvided(flags)) { // see method template bellow
-        inputFile = flags.input as string
-        outputFile = flags.output as string
-      } else {
-        return
-      }
-
-      // Implement the CLI code here
+    // Check if we are using the interactive flag
+    let inputFile = ''
+    let outputFile = ''
+    if (flags.interactive) {
+      const interactiveFlags = await getFlags() // see CLI Interactive Template
+      inputFile = interactiveFlags.inputFile
+      outputFile = path.join(interactiveFlags.outputDirectory, interactiveFlags.outputFileName)
+    } else if (this.requiredFlagsProvided(flags)) { // see method template bellow
+      inputFile = flags.input as string
+      outputFile = flags.output as string
+    } else {
+      return
     }
 
-    // Check for required fields template
-    requiredFlagsProvided(flags: { input: any; output: any }): boolean {
-      let missingFlags = false
-      let strMsg = 'Warning: The following errors occurred:\n'
+    // Implement the CLI code here
+  }
 
-      if (!flags.input) {
-        strMsg += colors.dim('  Missing required flag input file\n')
-        missingFlags = true
-      }
+  // Check for required fields template
+  requiredFlagsProvided(flags: { input: any; output: any }): boolean {
+    let missingFlags = false
+    let strMsg = 'Warning: The following errors occurred:\n'
 
-      if (!flags.output) {
-        strMsg += colors.dim('  Missing required flag output (CSV file)\n')
-        missingFlags = true
-      }
-
-      if (missingFlags) {
-        strMsg += 'See more help with -h or --help'
-        this.warn(strMsg)
-      }
-
-      return !missingFlags
+    if (!flags.input) {
+      strMsg += colors.dim('  Missing required flag input file\n')
+      missingFlags = true
     }
+
+    if (!flags.output) {
+      strMsg += colors.dim('  Missing required flag output (CSV file)\n')
+      missingFlags = true 
+    }
+
+    if (missingFlags) {
+      strMsg += 'See more help with -h or --help'
+      this.warn(strMsg)
+    }
+
+    return !missingFlags
+  }
 }
 ```
 ## CLI Interactive Template
