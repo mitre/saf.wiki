@@ -41,9 +41,9 @@ The `oclif` behavior is configured inside the SAF CLI package.json under the `oc
 ## SAF CLI Template
 The following code can be used as a starter template
 ```
-import {Flags} from '@oclif/core';
-import {BaseCommand} from '../../baseCommand'
 import path from 'path'
+import {Flags} from '@oclif/core';
+import {BaseCommand} from '../../utils/oclif/baseCommand'
 
 export default class MYCLI extends BaseCommand<typeof MYCLI> {
   // Notes: If the variable `usage` is not provided the default is used 
