@@ -15,7 +15,7 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
     - `git commit -sm "[version]"`
     - `git tag -am "brief description of change" [version]`
     - `git push --atomic origin main [version]`
-6. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [Windows/Linux builds](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [macOS builds](https://github.com/mitre/saf/actions/workflows/build-macos.yml), and [RPM builds](https://github.com/mitre/saf/blob/main/.github/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts:
+6. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [macOS builds (.pkg)](https://github.com/mitre/saf/actions/workflows/build-macos.yml), [Windows builds (.exe)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [Apt-based build (.deb)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml) and [Dnf-based builds (.rpm)](https://github.com/mitre/saf/blob/main/.github/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts:
  - Mac OS (zip file containing the following)
     - `saf-v[version]-x64.pkg`
     - `saf-v[version]-arm64.pkg`
