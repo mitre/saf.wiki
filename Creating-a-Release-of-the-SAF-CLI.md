@@ -29,7 +29,7 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
  - Dnf-based distros like RHEL (single file)
     - `saf-v[version]-noarch.rpm`
 
-7. Associate the tags with the drafted release (replace"## New Features", with "## What's New" in the description)
+7. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
 8. Attach the aforementioned, renamed artifacts to the draft release
 9. Make sure that the `Set as the latest release` checkbox is selected
 10. Publish release
