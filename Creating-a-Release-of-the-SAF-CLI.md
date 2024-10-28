@@ -30,7 +30,7 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
     - `saf-v[version]-noarch.rpm`
 
 7. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
-8. Attach the aforementioned, renamed artifacts to the draft release
+8. Attach the aforementioned, renamed artifacts to the draft release (Note: Attaching files using the drag and drop feature is much slower than attaching files by clicking on the link directly to upload files)
 9. Make sure that the `Set as the latest release` checkbox is selected
 10. Publish release
 11. Wait for [push-to-npm on release](https://github.com/mitre/saf/actions/workflows/push-to-npm-gpr.yml) to complete
