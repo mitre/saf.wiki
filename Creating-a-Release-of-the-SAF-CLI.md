@@ -12,10 +12,10 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
     - Run `npm run test`
 5. Add these changes, commit this change, associate a version tag with the commit (for example, "1.0.0"), and push them up
     - `git add` the relevant files ***(Do not add the .tgz file that may have been created by the `npm run prepack` step)***
-    - `git commit --signoff -m "[version]"`
-    - `git tag -a -m "brief description of change" [version]`
+    - `git commit -sm "[version]"`
+    - `git tag -am "brief description of change" [version]`
     - `git push --atomic origin main [version]`
-6. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [Windows/Linux builds](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml) and for the [macOS builds](https://github.com/mitre/saf/actions/workflows/build-macos.yml) to finish. Download, and unzip the artifacts:
+6. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [Windows/Linux builds](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [macOS builds](https://github.com/mitre/saf/actions/workflows/build-macos.yml), and [RPM builds](https://github.com/mitre/saf/blob/main/.github/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts:
  - Mac OS (zip file containing the following)
     - `saf-v[version]-x64.pkg`
     - `saf-v[version]-arm64.pkg`
