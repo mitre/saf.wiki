@@ -34,6 +34,6 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
 9. Make sure that the `Set as the latest release` checkbox is selected
 10. Publish release
 11. Wait for [push-to-npm on release](https://github.com/mitre/saf/actions/workflows/push-to-npm-gpr.yml) to complete
-12. Update the SAF Github Action Dependency
-    - [SAF Action Release](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
+12. Update the SAF Github Action Dependency by creating a release:
+    - Follow [SAF Action Release instructions](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
 13. Validate that the Homebrew Formula at https://github.com/mitre/homebrew-saf was automatically updated
