@@ -84,5 +84,14 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
       </td>
       <td>List known issues while configuring and developing the SAF-CLI (WIP)</td>
     </tr>
+    <tr>
+      <td colspan=2><strong>Other Documentation</strong></td>
+    </tr>
+    <tr>
+      <td>
+       <a href="https://github.com/mitre/saf/wiki/SAF%E2%80%90CLI-Security-Control-Responses">SAF-CLI Security Control Responses</a>
+      </td>
+      <td>Based on the Application Security & Development STIG guidance</td>
+    </tr>
   </tbody>
 </table>
