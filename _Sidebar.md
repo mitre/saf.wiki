@@ -26,3 +26,6 @@ _**Support utility for security automation**_
 * [Use unreleased version of a package from the Heimdall monorepo in the SAF CLI](https://github.com/mitre/saf/wiki/Using-an-unreleased-version-of-a-package-from-the-Heimdall-monorepo-in-the-SAF-CLI)
 * [How to Create an InSpec Profile Release](https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release)
 * [Troubleshooting](https://github.com/mitre/saf/wiki/Troubleshooting)
+***
+### Other Documentation
+* [SAF-CLI Security Control Responses](https://github.com/mitre/saf/wiki/SAF%E2%80%90CLI-Security-Control-Responses)
