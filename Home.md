@@ -74,15 +74,24 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
     </tr>
     <tr>
       <td>
+       <a href="https://github.com/mitre/saf/wiki/Troubleshooting">Troubleshooting</a>
+      </td>
+      <td>List known issues while configuring and developing the SAF-CLI (WIP)</td>
+    </tr>
+    <tr>
+      <td colspan=2><strong>InSpec Profiles</strong></td>
+    </tr>
+    <tr>
+      <td>
         <a href="https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release">How to Create an InSpec Profile Release</a>
       </td>
       <td>Documents the process for creating an InSpec Profile release</td>
     </tr>
     <tr>
       <td>
-       <a href="https://github.com/mitre/saf/wiki/Troubleshooting">Troubleshooting</a>
+        <a href="https://github.com/mitre/saf/wiki/InSpec-Profiles-General-Information">InSpec Profiles General Information</a>
       </td>
-      <td>List known issues while configuring and developing the SAF-CLI (WIP)</td>
+      <td>Documents common information about InSpec profile controls</td>
     </tr>
     <tr>
       <td colspan=2><strong>Other Documentation</strong></td>
