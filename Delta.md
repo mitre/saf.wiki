@@ -62,7 +62,7 @@ Multiple options are available when invoking the `update_controls4delta` us the 
 
 
 ## To use delta, make sure you have:
-- The newest saf-cli (current version is listed on the repo)
+- The newest saf-cli (current version is listed on the [repo](https://github.com/mitre/saf/releases))
 - The InSpec Profile JSON file
 - The updated guidance file
 Then, run
