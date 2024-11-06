@@ -1,7 +1,7 @@
 This wiki page is used to document InSpec Profile related information as it applies to the development and implementation of InSpec profile controls.
 
 ### XCCDF/STIG severity or category Mappings
-These values are defined in the `@mitre/inspec-objects` npm package - file `utilities\xccdf.ts` 
+These values are defined in the `@mitre/inspec-objects` npm package - file `utilities\xccdf.ts`. The following tables depict the returned values based on the inputted severity, category, or impact provided. 
 
 #### XCCDF Severity to Control Impact
 |Severity        |Impact |
@@ -11,6 +11,7 @@ These values are defined in the `@mitre/inspec-objects` npm package - file `util
 |medium          | 0.5 |
 |high            | 0.7 |
 |severe, critical| 1.0 |
+|any other value | 0.5 |
 
 #### STIG Category to Control Impact
 |Category |Impact |
