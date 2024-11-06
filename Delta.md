@@ -1,5 +1,5 @@
 ## Profile prep - Before running delta
-For instruction on how to developed an InSpec Profile visit the [How to generate an InSpec profile](https://github.com/mitre/inspec/wiki/How-to-generate-an-InSpec-Profile)
+For instruction on how to developed an InSpec Profile visit the [How to generate an InSpec profile from a STIG](https://github.com/mitre/inspec/wiki/How-to-generate-an-InSpec-Profile-from-a-STIG)
 
 To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, perform the following action on the repository you're implementing the delta process:
 
@@ -43,7 +43,9 @@ Style/BlockDelimiters:
 <details>
     <summary>2. Run the SAF CLI command `saf generate update_controls4delta`</summary>
 
-Prior of running the delta process run the saf cli `update_controls4delta` to check and update the controls Id with the provided XCCDF guidance's. The process checks if the new guidance's change the control numbers, if they have changed, if updates the controls to the new value. This minimizes the delta output content and makes for better and easier visualization of the modification provided by the Delta process.
+Prior of running the delta process run the saf cli `update_controls4delta` to check and update the controls Id and metadata with the provided XCCDF guidance's. The process checks if the new guidance's change the control numbers, if they have changed, it updates the controls to the new value. This minimizes the delta output content and makes for better and easier visualization of the modification provided by the Delta process.
+
+Multiple options are available when invoking the `update_controls4delta` us the help command (`saf generate update_controls4delta -h`) for additional detailed information
 
 </details>
 
