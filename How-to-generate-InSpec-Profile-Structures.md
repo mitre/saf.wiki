@@ -3,7 +3,7 @@ An InSpec profile is a reusable artifact that organizes controls into a standalo
 
 MITRE SAF provides an automated capability for generating a new profile structure via the Command Line Interface (CLI) `generate:inspect_profile` (alias - generate:xccdf_benchmark2inspec_stub).
 
-The process uses Extensible Configuration Checklist Description Format (XCCDF) guidance (sets of security configuration rules for systems or applications) uniquely or in combination with Open Vulnerability and Assessment Language (OVAL) definitions (standardized checks for vulnerabilities) files. This combination allows for the creation of a comprehensive profile structure that can be used for security assessments.
+The process uses [Extensible Configuration Checklist Description Format (XCCDF)](https://csrc.nist.gov/projects/security-content-automation-protocol/specifications/xccdf) guidance (sets of security configuration rules for systems or applications) uniquely or in combination with [Open Vulnerability and Assessment Language (OVAL)](https://github.com/CISecurity/OVALRepo) definitions (standardized checks for vulnerabilities) files. This combination allows for the creation of a comprehensive profile structure that can be used for security assessments.
  
 For more information on the generated structure, refer to the [Generated Structure](#generated-structure) section.
 
