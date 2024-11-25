@@ -6,7 +6,7 @@ MITRE SAF provides an automated capability for generating a new profile structur
 The process uses Extensible Configuration Checklist Description Format (XCCDF) guidance (sets of security configuration rules for systems or applications) uniquely or in combination with Open Vulnerability and Assessment Language (OVAL) definitions (standardized checks for vulnerabilities) files. For a detail generated structure references [Generated Structure](#generated-structure)
 
 > [!IMPORTANT]
->Currently only [DISA STIGs](https://public.cyber.mil/stigs/) and [CIS](https://www.cisecurity.org/cis-benchmarks) Benchmarks are supported
+>Currently only [DISA STIGs](https://public.cyber.mil/stigs/downloads/) and [CIS](https://www.cisecurity.org/cis-benchmarks) Benchmarks are supported
 
 ### How to Invoke the Command
 For detail and comprehensive capabilities invoke the command with the help (-h or --help) flag which provides information on what flags to used and expected outcome.
