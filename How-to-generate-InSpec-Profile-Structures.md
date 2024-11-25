@@ -1,7 +1,7 @@
 ## Process General Information
 An InSpec profile is a reusable artifact that organizes controls into a standalone structure for testing and auditing applications and infrastructure. InSpec profiles are used to organize controls, support dependency management, and support code reuse. 
 
-MITRE SAF provides an automated capability for generating a new profile structure via the Command Line Application (CLI) `generate:inspect_profile` (alias - generate:xccdf_benchmark2inspec_stub).
+MITRE SAF provides an automated capability for generating a new profile structure via the Command Line Interface (CLI) `generate:inspect_profile` (alias - generate:xccdf_benchmark2inspec_stub).
 
 The process uses Extensible Configuration Checklist Description Format (XCCDF) guidance (sets of security configuration rules for systems or applications) uniquely or in combination with Open Vulnerability and Assessment Language (OVAL) definitions (standardized checks for vulnerabilities) files. For a detail generated structure references [Generated Structure](#generated-structure)
 
@@ -18,7 +18,7 @@ For detail and comprehensive capabilities invoke the command with the help (-h o
 >All controls can be written to a single control file by invoking the `-s or --singleFile` flag
 
 #### Profile Skeleton Directory Name
-It is important to noticed that if an output directory is not provided via the `-o or --output` flag the process will generate the skeleton profile structure using a directory name based on the following:
+It is important to notice that if an output directory is not provided via the `-o or --output` flag the process will generate the skeleton profile structure using a directory name based on the following:
 1. Output directory is provided
    * The provided directory name is used
 2. Output directory name is NOT provided
@@ -32,11 +32,11 @@ To provide information used in the inspec.yml file use the -m or --metadata flag
 ```
 
 ### What to-do Next
-After generating the profile skeleton structure the necessary describe coding block need to be developed.
+After generating the profile skeleton structure the necessary describe coding blocks need to be developed.
 
 Describe blocks are written in Ruby using the InSpec DSL, which is a Ruby Domain-Specific Language (DSL) for writing audit controls and includes audit resources that you can invoke.
 
-For detail information on how-to write InsPec Controls see [MITRE Training](https://mitre.github.io/saf-training/courses/beginner/05.html)
+For detailed information on how-to write InSpec Controls see [MITRE Training](https://mitre.github.io/saf-training/courses/beginner/05.html)
 
 ## Generated Structure
 The process generates the following structure:
