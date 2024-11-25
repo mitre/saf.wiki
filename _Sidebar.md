@@ -19,7 +19,6 @@ _**Support utility for security automation**_
 * [Validation with Thresholds](https://github.com/mitre/saf/wiki/Validation-with-Thresholds/)
 ***
 ### Developers Corner
-* [How to generate InSpec Profile Structures](https://github.com/mitre/saf/wiki/How-to-generate-InSpec-Profile-Structures)
 * [SAF CLI Delta Process](https://github.com/mitre/saf/wiki/Delta)
 * [Mapper Creation Guide for HDF Converters](https://github.com/mitre/saf/wiki/HDF-Mapper-and-Converter-Creation-Guide-(for-SAF-CLI-&-Heimdall2))
 * [How to create a SAF CLI](https://github.com/mitre/saf/wiki/How-to-create-a-SAF-CLI)
@@ -28,6 +27,7 @@ _**Support utility for security automation**_
 * [Troubleshooting](https://github.com/mitre/saf/wiki/Troubleshooting)
 ***
 ### InSpec Profiles
+* [How to generate InSpec Profile Structures](https://github.com/mitre/saf/wiki/How-to-generate-InSpec-Profile-Structures)
 * [How to Create an InSpec Profile Release](https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release)
 * [InSpec Profiles General Information](https://github.com/mitre/saf/wiki/InSpec-Profiles-General-Information)
 
