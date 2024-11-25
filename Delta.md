@@ -1,5 +1,5 @@
 ## Profile prep - Before running delta
-For instruction on how to developed an InSpec Profile visit the [How to generate an InSpec profile from a STIG](https://github.com/mitre/inspec/wiki/How-to-generate-an-InSpec-Profile-from-a-STIG)
+For instruction on how to developed an InSpec Profile visit the [How to generate InSpec Profiles Structure](https://github.com/mitre/saf/wiki/How-to-generate-InSpec-Profile-Structures)
 
 To minimize the changes to only the meaningful changes based on the guidance update, it is beneficial to first format the profile to reflect the same format in which delta will write the profile. To accomplish this, perform the following action on the repository you're implementing the delta process:
 
