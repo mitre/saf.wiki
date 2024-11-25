@@ -40,13 +40,13 @@ The `oclif` behavior is configured inside the SAF CLI package.json under the `oc
 
 ## SAF CLI Template
 The following code can be used as a starter template
-```
+```ts
 import path from 'path'
 import {Flags} from '@oclif/core';
 import {BaseCommand} from '../../utils/oclif/baseCommand'
 
 export default class MYCLI extends BaseCommand<typeof MYCLI> {
-  // Notes: If the variable `usage` is not provided the default is used 
+  // Note: If the variable `usage` is not provided the default is used 
   // <%= command.id %> resolves to the command name
   static readonly usage = '<%= command.id %> -i <ckl-xml> -o <hdf-scan-results-json> [-r]'
     
@@ -72,9 +72,17 @@ export default class MYCLI extends BaseCommand<typeof MYCLI> {
 
   // Note: the BaseCommand abstract class implements the log level and interactive flags
   static flags = {
-    input: Flags.string({char: 'i', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Input file'}),
-    output: Flags.string({char: 'o', required: false, exclusive: ['interactive'], description: '(required if not --interactive) The Output file'}),
-    includeRaw: Flags.boolean({char: 'r', required: false, description: 'Include raw input file in HDF JSON file'}),
+    input: Flags.string({
+      char: 'i', required: false, exclusive: ['interactive'],
+      description: '\x1B[31m(required if not --interactive)\x1B[34m The Input file',
+    }),
+    output: Flags.string({
+      char: 'o', required: false, exclusive: ['interactive'],
+      description: '\x1B[31m(required if not --interactive)\x1B[34m The Output file',
+    }),
+    includeRaw: Flags.boolean({
+      char: 'r', required: false, description: 'Include raw input file in HDF JSON file',
+    }),
   }
 
   async run(): Promise<any> {
@@ -94,7 +102,9 @@ export default class MYCLI extends BaseCommand<typeof MYCLI> {
       return
     }
 
-    // Implement the CLI code here
+    //*****************************//
+    // Implement the CLI code here //
+    //*****************************//
   }
 
   // Check for required fields template
@@ -131,7 +141,7 @@ To use the interactive mode create an asynchronous function that returns an obje
 
 ### Contiguous Question/Answer Template
 Use the following code as a starter template
-```
+```ts
 import inquirer from 'inquirer'
 import {EventEmitter} from 'events'
 import inquirerFileTreeSelection from 'inquirer-file-tree-selection-prompt'
@@ -140,7 +150,9 @@ async function getFlags(): Promise<any> {
   // Register the file tree selection plugin
   inquirer.registerPrompt('file-tree-selection', inquirerFileTreeSelection)
 
-  // Create an array of question objects - this example asks for an input file and an output directory and the filename to be generated in the selected output directory
+  // Create an array of question objects
+  // This example asks for an input file and an output directory and
+  // and filename to be generated in the selected output directory
   const questions = [
     {
       type: 'file-tree-selection',
@@ -222,7 +234,7 @@ async function getFlags(): Promise<any> {
 
 ### Dependent Question/Answer Template
 Use the following code as a starter template
-```
+```ts
 import inquirer from 'inquirer'
 import {EventEmitter} from 'events'
 import inquirerFileTreeSelection from 'inquirer-file-tree-selection-prompt'
@@ -231,7 +243,9 @@ async function getFlags(): Promise<any> {
   // Register the file tree selection plugin
   inquirer.registerPrompt('file-tree-selection', inquirerFileTreeSelection)
 
-  // Create an question object - this example asks if user wants to use an input file, if yes than ask for the file full path
+  // Create a question object
+  // This example asks if user wants to use an input
+  // file, if yes than ask for the file full path
   const addInputFilePrompt = {
     type: 'list',
     name: 'useInputFile',
