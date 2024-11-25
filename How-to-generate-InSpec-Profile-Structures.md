@@ -8,6 +8,12 @@ The process uses Extensible Configuration Checklist Description Format (XCCDF) g
 ### How to Invoke the Command
 For detail and comprehensive capabilities invoke the command with the help (-h or --help) flag which provides information on what flags to used and expected outcome.
 
+> [!TIP]
+>When generating a profile skeleton from a `CIS` guidance file (XCCDF) make sure that the `-T or --idType` flag is provided with the value `cis`
+
+> [!NOTE]
+>All controls can be written to a single control file by invoking the `-s or --singleFile` flag
+
 #### Profile Skeleton Directory Name
 It is important to noticed that if an output directory is not provided via the `-o or --output` flag the process will generate the skeleton profile structure using a directory name based on the following:
 1. Output directory is provided
@@ -17,13 +23,17 @@ It is important to noticed that if an output directory is not provided via the `
    * If unable to retrieve the Benchmark title element defaults to `profile`
 
 #### Providing Metadata for the `inspec.yml` file 
-
-
-> [!TIP]
->When generating a profile skeleton from a `CIS` guidance file (XCCDF) make sure that the -T or --idType flag is provided with the value `cis`
+To provide information used in the inspec.yml file use the -m or --metadata flag to specify the content to be used. The flag should point to a json file that contains the metadata. The json file format is a follows:
+```
+ {"maintainer": string, "copyright": string, "copyright_email": string, "license": string, "version": string}
+```
 
 ### What to-do Next
+After generating the profile skeleton structure the necessary describe coding block need to be developed.
 
+Describe blocks are written in Ruby using the InSpec DSL, which is a Ruby Domain-Specific Language (DSL) for writing audit controls and includes audit resources that you can invoke.
+
+For detail information on how-to write InsPec Controls see [MITRE Training](https://mitre.github.io/saf-training/courses/beginner/05.html#requirement-1-nginx-version)
 
 ## Generated Structure
 The process generates the following structure:
