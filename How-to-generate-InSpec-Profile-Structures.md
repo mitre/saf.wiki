@@ -3,7 +3,9 @@ An InSpec profile is a reusable artifact that organizes controls into a standalo
 
 MITRE SAF provides an automated capability for generating a new profile structure via the Command Line Interface (CLI) `generate:inspect_profile` (alias - generate:xccdf_benchmark2inspec_stub).
 
-The process uses Extensible Configuration Checklist Description Format (XCCDF) guidance (sets of security configuration rules for systems or applications) uniquely or in combination with Open Vulnerability and Assessment Language (OVAL) definitions (standardized checks for vulnerabilities) files. For a detail generated structure references [Generated Structure](#generated-structure)
+The process uses Extensible Configuration Checklist Description Format (XCCDF) guidance (sets of security configuration rules for systems or applications) uniquely or in combination with Open Vulnerability and Assessment Language (OVAL) definitions (standardized checks for vulnerabilities) files. This combination allows for the creation of a comprehensive profile structure that can be used for security assessments.
+ 
+For more information on the generated structure, refer to the [Generated Structure](#generated-structure) section.
 
 > [!IMPORTANT]
 >Currently only [DISA STIGs](https://public.cyber.mil/stigs/downloads/) and [CIS](https://www.cisecurity.org/cis-benchmarks) Benchmarks are supported
@@ -26,7 +28,7 @@ It is important to notice that if an output directory is not provided via the `-
    * If unable to retrieve the Benchmark title element defaults to `profile`
 
 #### Providing Metadata for the `inspec.yml` file 
-To provide information used in the inspec.yml file use the -m or --metadata flag to specify the content to be used. The flag should point to a json file that contains the metadata. The json file format is a follows:
+To provide information used in the inspec.yml file use the `-m or --metadata` flag to specify the content to be used. The flag should point to a json file that contains the metadata. The json file format is a follows:
 ```
  {"maintainer": string, "copyright": string, "copyright_email": string, "license": string, "version": string}
 ```
