@@ -33,7 +33,7 @@ After generating the profile skeleton structure the necessary describe coding bl
 
 Describe blocks are written in Ruby using the InSpec DSL, which is a Ruby Domain-Specific Language (DSL) for writing audit controls and includes audit resources that you can invoke.
 
-For detail information on how-to write InsPec Controls see [MITRE Training](https://mitre.github.io/saf-training/courses/beginner/05.html#requirement-1-nginx-version)
+For detail information on how-to write InsPec Controls see [MITRE Training](https://mitre.github.io/saf-training/courses/beginner/05.html)
 
 ## Generated Structure
 The process generates the following structure:
