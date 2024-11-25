@@ -44,12 +44,6 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
     </tr>
     <tr>
       <td>
-        <a href="https://github.com/mitre/saf/wiki/How-to-generate-InSpec-Profile-Structures">How to generate InSpec Profile Structures</a>
-      </td>
-      <td>Provides information about how to utilized the SAF CLI <code>inspec_profile</code> process to generate profile stubs</td>
-    </tr>
-    <tr>
-      <td>
         <a href="https://github.com/mitre/saf/wiki/Delta">SAF CLI Delta Process</a>
       </td>
       <td>Provides information about how to invoke the SAF CLI Delta process</td>
@@ -86,6 +80,12 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
     </tr>
     <tr>
       <td colspan=2><strong>InSpec Profiles</strong></td>
+    </tr>
+    <tr>
+      <td>
+        <a href="https://github.com/mitre/saf/wiki/How-to-generate-InSpec-Profile-Structures">How to generate InSpec Profile Structures</a>
+      </td>
+      <td>Provides information about how to utilized the SAF CLI <code>inspec_profile</code> process to generate profile stubs</td>
     </tr>
     <tr>
       <td>
