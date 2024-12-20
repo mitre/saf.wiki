@@ -22,11 +22,11 @@ NOTE: If there aren't any `Dependency Updates` when viewing the [draft release](
  - Windows (individual downloads - not zipped)
     - `saf-v[version]-x64.exe`
     - `saf-v[version]-x86.exe`
- - Apt-based distros like Debian (zip file containing the following)
+ - APT-based distros like Debian (zip file containing the following)
     - `saf-v[version]-amd64.deb`
     - `saf-v[version]-arm64.deb`
     - `saf-v[version]-armel.deb`
- - Dnf-based distros like RHEL (single file)
+ - DNF-based distros like RHEL (single file)
     - `saf-v[version]-noarch.rpm`
 
 7. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
