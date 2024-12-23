@@ -13,7 +13,7 @@ _**Support utility for security automation**_
 # Table of Contents
 ## Common Instructions
 * [Home](https://github.com/mitre/saf/wiki)
-* [How to create a release](https://github.com/mitre/saf/wiki/Creating-a-Release-of-the-SAF-CLI/)
+* [How to create a release](https://github.com/mitre/saf/wiki/How%E2%80%90to-Create-a-SAF-CLI-Release)
 * [Splunk Configuration](https://github.com/mitre/saf/wiki/Splunk-Configuration/)
 * [Supplement HDF Configuration](https://github.com/mitre/saf/wiki/Supplement-HDF-files-with-additional-information-(ex.-%60passthrough%60,-%60target%60))
 * [Validation with Thresholds](https://github.com/mitre/saf/wiki/Validation-with-Thresholds/)
