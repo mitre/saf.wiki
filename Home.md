@@ -17,7 +17,7 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
     </tr>
     <tr>
       <td>
-        <a href="https://github.com/mitre/saf/wiki/Creating-a-Release-of-the-SAF-CLI/">How to create a SAF CLI release</a>
+        <a href="https://github.com/mitre/saf/wiki/How%E2%80%90to-Create-a-SAF-CLI-Release">How to create a SAF CLI release</a>
       </td>
       <td>Documents the process for creating a SAF CLI release</td>
     </tr>
