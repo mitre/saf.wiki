@@ -118,7 +118,7 @@ export default class MYCLI extends BaseCommand<typeof MYCLI> {
     }
 
     if (!flags.output) {
-      strMsg += colors.dim('  Missing required flag output (CSV file)\n')
+      strMsg += colors.dim('  Missing required flag output (directory or file)\n')
       missingFlags = true 
     }
 
@@ -132,9 +132,11 @@ export default class MYCLI extends BaseCommand<typeof MYCLI> {
 }
 ```
 ## CLI Interactive Template
-The SAF CLI uses the `inquirer.js` module for interactively ask for the CLI flags, both required and optional flags. Currently the inquirer module being used is the [legacy version of inquirere.js](https://www.npmjs.com/package/inquirer). Once the new inquirer is tested and proven to work with required plugins (like the file tree selection) we will change to the new [@inquirer/prompts](https://github.com/SBoudrias/Inquirer.js)
+The SAF CLI uses the `inquirer.js` module for interactively ask for the CLI flags, both required and optional flags.
+The SAF CLI is using the [@inquirer/prompts](https://github.com/SBoudrias/Inquirer.js) for the interactive flags selections.
 
-To use the interactive mode create an asynchronous function that returns an object with the selected answers. The reason for the async is that `inquirer` returns a promise in the form of `inquirer.prompt(questions, answers) -> promise`
+To use the interactive mode create an asynchronous function that returns an object with the selected answers. Each question provided to `inquire` returns a promise.
+
 >[!NOTE]
 > If using the `choices` question object type, it may be necessary to increase the node default max listeners (defaults to 10) if more than 10 choices are required.<br>
 > To increase the number of listeners use `EventEmitter.defaultMaxListeners = [number_value]`
@@ -142,92 +144,65 @@ To use the interactive mode create an asynchronous function that returns an obje
 ### Contiguous Question/Answer Template
 Use the following code as a starter template
 ```ts
-import inquirer from 'inquirer'
 import {EventEmitter} from 'events'
-import inquirerFileTreeSelection from 'inquirer-file-tree-selection-prompt'
+// In this example we are using the following prompts: input, select 
+import {input, select} from '@inquirer/prompts'
+
 
 async function getFlags(): Promise<any> {
-  // Register the file tree selection plugin
-  inquirer.registerPrompt('file-tree-selection', inquirerFileTreeSelection)
 
-  // Create an array of question objects
+  // Modify the color of the required files by modifying the default theme
+  const fileSelectorTheme = {
+    style: {
+      file: (text: unknown) => chalk.green(text),
+      help: (text: unknown) => chalk.yellow(text),
+    },
+  }
+
+  // Create an object of questions
   // This example asks for an input file and an output directory and
-  // and filename to be generated in the selected output directory
-  const questions = [
-    {
-      type: 'file-tree-selection',
-      name: 'inputFile',
-      message: 'Select the required JSON input file:',
-      filters: 'json',
+  // and filename to be generated in the selected output directory.
+  // Additionally we ask it we should use debugging
+  const answers = {
+    inputFile: await fileSelector({
+      message: 'Select a json file name to be used:',
       pageSize: 15,
-      require: true,
-      enableGoUpperDirectory: true,
-      transformer: (input: any) => {
-        const name = input.split(path.sep).pop()
-        const fileExtension =  name.split('.').slice(1).pop()
-        if (name[0] === '.') {
-          return colors.grey(name)
-        }
-
-        if (fileExtension === 'json') {
-          return colors.green(name)
-        }
-
-        return name
-      },
-      validate: (input: any) => {
-        const name = input.split(path.sep).pop()
-        const fileExtension =  name.split('.').slice(1).pop()
-        if (fileExtension !== 'json') {
-          return 'Not a .json file, please select another file'
-        }
-
-        return true
-      },
-    },
-    {
-      type: 'file-tree-selection',
-      name: 'outputDirectory',
-      message: 'Select output directory for the generated file:',
+      loop: true,
+      type: 'file',
+      allowCancel: false,
+      cancelText: 'No file was selected',
+      emptyText: 'Directory is empty',
+      showExcluded: false,
+      filter: file => file.isDirectory() || file.name.endsWith('.json'),
+      theme: fileSelectorTheme,
+    }),
+    outputDirectory: await fileSelector({
+      message: 'Select output directory:',
       pageSize: 15,
-      require: true,
-      onlyShowDir: true,
-      enableGoUpperDirectory: true,
-      transformer: (input: any) => {
-        const name = input.split(path.sep).pop()
-        if (name[0] === '.') {
-          return colors.grey(name)
-        }
-
-        return name
-      },
-    },
-    {
-      type: 'input',
-      name: 'outputFileName',
+      loop: true,
+      type: 'directory',
+      allowCancel: false,
+      cancelText: 'No output directory was selected',
+      emptyText: 'Directory is empty',
+      theme: fileSelectorTheme,
+    }),
+    outputFileName: await input({
       message: 'Specify the output filename (.csv). It will be saved to the previously selected directory:',
-      require: true,
-      default() {
-        return 'default_filename.csv'
-      },
-    },
-  ]
+      default: 'outputfile.csv',
+      required: true,
+    }),
+    useDebugging: await select({
+      message: 'Use debugging mode?:,
+      default: false,
+      choices: [
+        {name: 'true', value: true},
+        {name: 'false', value: false},
+      ],
+    }),
+  }
 
-  // Variable used to store the prompts (question and answers)
-  const interactiveValues: {[key: string]: any} = {}
-  
-  // Launch the prompt interface (inquiry session)
-  const ask = inquirer.prompt(questions).then((answers: any) => {
-    for (const envVar in answers) {
-      if (answers[envVar] !== null) {
-        // Save the responses to the return object
-        interactiveValues[question] = answer[question]
-      }
-    }
-  })
-
-  await ask
-  return interactiveValues
+  // That is all to it, now return the object with the selected values
+  return answers
 }
 
 ```
