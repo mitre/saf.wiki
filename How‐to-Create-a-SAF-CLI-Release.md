@@ -59,3 +59,4 @@
 9. Update the SAF Github Action Dependency by creating a release:
     - Follow [SAF Action Release instructions](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
 10. Validate that the Homebrew Formula at https://github.com/mitre/homebrew-saf was automatically updated
+    - The `Formula` directory should have been updated by saf-cli <X.X.X>, where <X.X.X> is the current SAF CLI Tag number
