@@ -50,6 +50,7 @@
 3. Go to the SA CLI GitHub [Releases](https://github.com/mitre/saf/releases) page
     - click on the Draft release edit button 
 ![image](https://github.com/user-attachments/assets/44d01eef-0aac-465e-ae6e-a184d7bc7cbd)
+    - Make sure that the appropriate tag number is selected
 4. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
 5. Attach the aforementioned, renamed artifacts to the draft release (Note: Attaching files using the drag and drop feature is much slower than attaching files by clicking on the link directly to upload files)
 6. Make sure that the `Set as the latest release` checkbox is selected
