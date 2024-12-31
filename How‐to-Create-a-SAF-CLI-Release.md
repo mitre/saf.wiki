@@ -34,7 +34,7 @@
 
 </details>
 
-2. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [macOS builds (.pkg)](https://github.com/mitre/saf/actions/workflows/build-macos.yml), [Windows builds (.exe)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [Apt-based build (.deb)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml) and [Dnf-based builds (.rpm)](https://github.com/mitre/saf/blob/main/.github/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts:
+2. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [macOS builds (.pkg)](https://github.com/mitre/saf/actions/workflows/build-macos.yml), [Windows builds (.exe)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [Apt-based build (.deb)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml) and [Dnf-based builds (.rpm)](https://github.com/mitre/saf/actions/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts:
    - Mac OS (zip file containing the following)
      - `saf-v[version]-x64.pkg`
      - `saf-v[version]-arm64.pkg`
@@ -47,12 +47,14 @@
      - `saf-v[version]-armel.deb`
    - DNF-based distros like RHEL (single file)
      - `saf-v[version]-noarch.rpm`
-
-3. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
-4. Attach the aforementioned, renamed artifacts to the draft release (Note: Attaching files using the drag and drop feature is much slower than attaching files by clicking on the link directly to upload files)
-5. Make sure that the `Set as the latest release` checkbox is selected
-6. Publish release
-7. Wait for [push-to-npm on release](https://github.com/mitre/saf/actions/workflows/push-to-npm-gpr.yml) to complete
-8. Update the SAF Github Action Dependency by creating a release:
+3. Go to the SA CLI GitHub [Releases](https://github.com/mitre/saf/releases) page
+    - click on the Draft release edit button 
+![image](https://github.com/user-attachments/assets/44d01eef-0aac-465e-ae6e-a184d7bc7cbd)
+4. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
+5. Attach the aforementioned, renamed artifacts to the draft release (Note: Attaching files using the drag and drop feature is much slower than attaching files by clicking on the link directly to upload files)
+6. Make sure that the `Set as the latest release` checkbox is selected
+7. Publish release
+8. Wait for [push-to-npm on release](https://github.com/mitre/saf/actions/workflows/push-to-npm-gpr.yml) to complete
+9. Update the SAF Github Action Dependency by creating a release:
     - Follow [SAF Action Release instructions](https://github.com/mitre/saf_action/wiki/How-to-create-a-SAF-Action-Release)
-9. Validate that the Homebrew Formula at https://github.com/mitre/homebrew-saf was automatically updated
+10. Validate that the Homebrew Formula at https://github.com/mitre/homebrew-saf was automatically updated
