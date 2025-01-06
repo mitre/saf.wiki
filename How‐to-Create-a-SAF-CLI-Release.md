@@ -1,9 +1,10 @@
 > [!IMPORTANT]  
-> If there aren't any `Dependency Updates` when viewing the [draft release](https://github.com/mitre/saf/releases), check the [Actions](https://github.com/mitre/saf/actions) and ensure that all `dependabot` actions have executed successfully.
+> If a [Draft Release](https://github.com/mitre/saf/releases) isn't available, it is because there hasn't been any human content (PR's) pushed to the repository. At least one update is needed to auto-generate the `Draft Release`.
+Additionally, if a `Draft Release` doesn't exist `dependabot` will not run. However if a `Draft Release` exist and there aren't any `Dependency Updates` when viewing the `Draft Release`, check the [Actions](https://github.com/mitre/saf/actions) and ensure that all `dependabot` actions have executed successfully.
 ---
 > [!TIP]
-> If executing the release in a Darwin or Linux platform use the `release-prep.sh` script, if using a Windows platform use the `release-pre.sh1` script for step 1. The scripts are located at the root of the repository.
-
+> Executing Step 1 is conducted via the appropriate script, if executing the release in a Darwin or Linux platform use the `release-prep.sh` script, if using a Windows platform use the `release-pre.sh1`. The scripts are located at the root of the repository.
+### STEPS:
 1. Run the appropriate script that prepares the repository for a release. The following are performed:
    * Retrieve the latest main content
    * Bump the SAF CLI version number in the package.json file (version tag)
@@ -16,7 +17,7 @@
    * Push and updated the repository three references (new version number)
 
 <details>
-  <summary>Manually execute step 1</summary>
+  <summary><strong>Manually Execute Step 1</strong></summary>
 
     a. Make sure you're on the most recent commit on the SAF CLI by running `git pull`.
     b. Bump the SAF CLI version number in the `VERSION` file and `package.json`
@@ -34,7 +35,7 @@
 
 </details>
 
-2. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [macOS builds (.pkg)](https://github.com/mitre/saf/actions/workflows/build-macos.yml), [Windows builds (.exe)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [Apt-based build (.deb)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml) and [Dnf-based builds (.rpm)](https://github.com/mitre/saf/actions/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts:
+2. Github actions will fire to produce executable versions of the SAF CLI for several OSes. Wait for the workflows for the [macOS builds (.pkg)](https://github.com/mitre/saf/actions/workflows/build-macos.yml), [Windows builds (.exe)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml), [Apt-based build (.deb)](https://github.com/mitre/saf/actions/workflows/build-windows-linux.yml) and [Dnf-based builds (.rpm)](https://github.com/mitre/saf/actions/workflows/build-rpm.yml) to finish. Download, and unzip the artifacts (local directory):
    - Mac OS (zip file containing the following)
      - `saf-v[version]-x64.pkg`
      - `saf-v[version]-arm64.pkg`
