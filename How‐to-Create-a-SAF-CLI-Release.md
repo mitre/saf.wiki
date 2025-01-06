@@ -1,6 +1,6 @@
 > [!IMPORTANT]  
-> If a [Draft Release](https://github.com/mitre/saf/releases) isn't available, it is because there hasn't been any human content (PR's) pushed to the repository. At least one update is needed to auto-generate the `Draft Release`.
-Additionally, if a `Draft Release` doesn't exist `dependabot` will not run. However if a `Draft Release` exist and there aren't any `Dependency Updates` when viewing the `Draft Release`, check the [Actions](https://github.com/mitre/saf/actions) and ensure that all `dependabot` actions have executed successfully.
+> If a [Draft Release](https://github.com/mitre/saf/releases) isn't available, it is because there hasn't been any human content (PR's) pushed to the repository or the `dependabot` has not made any updates to the `Draft Release`. Verify the [Actions](https://github.com/mitre/saf/actions) and ensure that all `dependabot` actions have executed successfully.
+
 ---
 > [!TIP]
 > Executing Step 1 is conducted via the appropriate script, if executing the release in a Darwin or Linux platform use the `release-prep.sh` script, if using a Windows platform use the `release-pre.sh1`. The scripts are located at the root of the repository.
@@ -54,7 +54,7 @@ Additionally, if a `Draft Release` doesn't exist `dependabot` will not run. Howe
     - Make sure that the appropriate tag number is selected
 4. Associate the tags with the drafted release (Combine all updates, except for "## Dependency Updates", under a "## What's New" section in the description)
 5. Attach the aforementioned, renamed artifacts to the draft release (Note: Attaching files using the drag and drop feature is much slower than attaching files by clicking on the link directly to upload files)
-6. Make sure that the `Set as the latest release` checkbox is selected
+6. Make sure that the ![image](https://github.com/user-attachments/assets/7ad40ad9-bbfb-4967-b9a7-9fcfd036220f) is selected
 7. Publish release
 8. Wait for [push-to-npm on release](https://github.com/mitre/saf/actions/workflows/push-to-npm-gpr.yml) to complete
 9. Update the SAF Github Action Dependency by creating a release:
