@@ -97,7 +97,7 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
       <td>
         <a href="https://github.com/mitre/saf/wiki/InSpec-Profiles-General-Information">InSpec Profiles General Information</a>
       </td>
-      <td>Documents common information about InSpec profile controls</td>
+      <td>Documents common information about InSpec profile controls (XCCDF/STIG Impact mappings and more)</td>
     </tr>
     <tr>
       <td colspan=2><strong>Other Documentation</strong></td>
