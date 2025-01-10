@@ -32,3 +32,11 @@ These values are defined in the `@mitre/inspec-objects` npm package - file `src\
 ### Heimdall to STIG Viewer scoring mapping
 ![image](https://github.com/user-attachments/assets/05d3ff37-d77f-4a04-8c97-01013ccccaa6)
 
+#### Heimdall Check List (.ckl) Status Interpretation
+|Check List  | Heimdall  |
+|:-----------|:----------|                                                               
+|`<STATUS>Open</STATUS>`| Failed|
+|`<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>passed ::`| Passed|
+|`<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>any text`| Passed|
+|`<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>skipped ::`| Not Reviewed|
+|`<STATUS>Not_Applicable</STATUS> FINDING_DETAILS>skipped ::`| Not Applicable|
