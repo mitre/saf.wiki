@@ -38,5 +38,8 @@ These values are defined in the `@mitre/inspec-objects` npm package - file `src\
 |`<STATUS>Open</STATUS>`| Failed|
 |`<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>passed ::`| Passed|
 |`<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>any text`| Passed|
-|`<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>skipped ::`| Not Reviewed|
+|`<STATUS>Not_Reviewed</STATUS> with FINDING_DETAILS>skipped ::`| Not Reviewed|
 |`<STATUS>Not_Applicable</STATUS> FINDING_DETAILS>skipped ::`| Not Applicable|
+
+> [!WARNING]
+> `<STATUS>NotAFinding</STATUS> with FINDING_DETAILS>skipped ::` is not a valid status assigned by Heimdall
