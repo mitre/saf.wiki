@@ -79,4 +79,5 @@ Files description
 |NOTICE.md   |A Markdown file, containing important notices or information, that conveys key details about licenses, copyright, or other crucial aspects|
 |README.md   |The README.md explains the profile, its scope, and usage||
 
-
+## README Templates
+[STIG_README_Template.md](https://github.com/user-attachments/files/19076829/STIG_README_Template.md)
