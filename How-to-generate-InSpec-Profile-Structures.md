@@ -81,3 +81,5 @@ Files description
 
 ## README Templates
 [STIG_README_Template.md](https://github.com/user-attachments/files/19076829/STIG_README_Template.md)
+
+[CIS_README_Template.md](https://github.com/user-attachments/files/19077902/CIS_README_Template.md)
