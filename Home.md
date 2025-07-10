@@ -76,7 +76,7 @@ The MITRE Security Automation Framework (SAF) Command Line Interface (CLI) bring
       <td>
         <a href="https://github.com/mitre/saf/wiki/Using-an-unreleased-version-of-select-packages-from-the-SAF-ecosystem-in-the-SAF-CLI">Using an unreleased version of select packages from the SAF ecosystem in the SAF CLI</a>
       </td>
-      <td>Documentation on how to use an unreleased version (example: from a branch) of a package from the Heimdall monorepo in the SAF CLI</td>
+      <td>Documentation on how to use an unreleased version (example: from a branch) of a package from the Heimdall monorepo or InSpec Objects in the SAF CLI</td>
     </tr>
     <tr>
       <td>
