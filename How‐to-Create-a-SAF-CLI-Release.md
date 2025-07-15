@@ -48,7 +48,7 @@
      - `saf-v[version]-armel.deb`
    - DNF-based distros like RHEL (single file)
      - `saf-v[version]-noarch.rpm`
-3. Go to the SA CLI GitHub [Releases](https://github.com/mitre/saf/releases) page
+3. Go to the SAF CLI GitHub [Releases](https://github.com/mitre/saf/releases) page
     - click on the Draft release edit button 
 ![image](https://github.com/user-attachments/assets/44d01eef-0aac-465e-ae6e-a184d7bc7cbd)
     - Make sure that the appropriate tag number is selected
