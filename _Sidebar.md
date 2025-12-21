@@ -31,6 +31,6 @@ _**Support utility for security automation**_
 * [How to generate InSpec Profile Structures](https://github.com/mitre/saf/wiki/How-to-generate-InSpec-Profile-Structures)
 * [How to Create an InSpec Profile Release](https://github.com/mitre/saf/wiki/How-to-Create-an-InSpec-Profile-Release)
 * [InSpec Profiles General Information](https://github.com/mitre/saf/wiki/InSpec-Profiles-General-Information)
-
+***
 ### Other Documentation
 * [SAF-CLI Security Control Responses](https://github.com/mitre/saf/wiki/SAF%E2%80%90CLI-Security-Control-Responses)
