@@ -11,6 +11,10 @@ For more information on the generated structure, refer to the [Generated Structu
 >Currently only [DISA STIGs](https://public.cyber.mil/stigs/downloads/) and [CIS](https://www.cisecurity.org/cis-benchmarks) Benchmarks are supported
 
 ### How to Invoke the Command
+The basic command format is:
+```
+saf generate inspec_profile -X <[stig or cis]-xccdf-xml> [--interactive] [-L info|warn|debug|verbose] [-m <metadata-json>] [-s] [-T rule|group|cis|version] [-O <oval-xccdf-xml>] [-o <output-folder>]
+```
 For detail and comprehensive capabilities invoke the command with the help (-h or --help) flag which provides information on what flags to used and expected outcome.
 
 > [!TIP]
